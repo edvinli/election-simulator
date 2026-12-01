@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "role": "official_election_result",
+  "election_date": "2018-09-09",
+  "next_election_date": "2022-09-11",
+  "authority": "Valmyndigheten",
+  "certification_status": "FINAL_CERTIFIED",
+  "source_url": "https://historik.val.se/val/val2018/slutresultat/R/rike/index.html",
+  "seat_source_url": "https://historik.val.se/val/val2018/slutresultat/R/rike/valda.html",
+  "retrieved_at_utc": "2026-08-26T10:26:24Z",
+  "raw_sha256": "3fdc30494a1c3c0889e3fa23f32969354adb92a9d34333257ea5d3c1db45badc",
+  "vote_share_definition": "national_vote_share",
+  "valid_national_votes": 6476725,
+  "total_seats": 349,
+  "party_order": [
+    "M",
+    "L",
+    "C",
+    "KD",
+    "S",
+    "V",
+    "MP",
+    "SD"
+  ],
+  "parties": {
+    "M": {
+      "votes": 1284698,
+      "vote_share_pct": 19.8356,
+      "seats": 70
+    },
+    "L": {
+      "votes": 355546,
+      "vote_share_pct": 5.4896,
+      "seats": 20
+    },
+    "C": {
+      "votes": 557500,
+      "vote_share_pct": 8.6077,
+      "seats": 31
+    },
+    "KD": {
+      "votes": 409478,
+      "vote_share_pct": 6.3223,
+      "seats": 22
+    },
+    "S": {
+      "votes": 1830386,
+      "vote_share_pct": 28.261,
+      "seats": 100
+    },
+    "V": {
+      "votes": 518454,
+      "vote_share_pct": 8.0049,
+      "seats": 28
+    },
+    "MP": {
+      "votes": 285899,
+      "vote_share_pct": 4.4143,
+      "seats": 16
+    },
+    "SD": {
+      "votes": 1135627,
+      "vote_share_pct": 17.534,
+      "seats": 62
+    }
+  },
+  "other_parties": {
+    "votes": 99137,
+    "vote_share_pct": 1.5307,
+    "seats": 0
+  }
+}

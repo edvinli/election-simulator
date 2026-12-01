@@ -1,0 +1,26 @@
+[
+  {
+    "election_year": 2010,
+    "source_url": "https://historik.val.se/val/val2010/slutresultat/R/rike/valda.html",
+    "local_filename": "val2010_valda.html",
+    "sha256": "683450170da9b503f6d06d18a79a799bb76e8d6aea0006e18eff538d956bb00f",
+    "byte_count": 26633,
+    "retrieved_at_utc": "2026-12-01T16:27:48+00:00"
+  },
+  {
+    "election_year": 2014,
+    "source_url": "https://historik.val.se/val/val2014/slutresultat/R/rike/valda.html",
+    "local_filename": "val2014_valda.html",
+    "sha256": "6d61560580fc1e6b4015435c27849a59164f83a55df02c1b0cf0a3c12835b90c",
+    "byte_count": 26602,
+    "retrieved_at_utc": "2026-12-01T16:27:48+00:00"
+  },
+  {
+    "election_year": 2018,
+    "source_url": "https://historik.val.se/val/val2018/slutresultat/R/rike/valda.html",
+    "local_filename": "val2018_valda.html",
+    "sha256": "1d67f6e2117bda92dcbb9a313a1909521eac0526e2871c50465b571430d8e039",
+    "byte_count": 24328,
+    "retrieved_at_utc": "2026-12-01T16:27:48+00:00"
+  }
+]

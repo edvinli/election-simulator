@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "role": "official_election_result",
+  "election_date": "2014-09-14",
+  "next_election_date": "2018-09-09",
+  "authority": "Valmyndigheten",
+  "certification_status": "FINAL_CERTIFIED",
+  "source_url": "https://historik.val.se/val/val2014/slutresultat/R/rike/index.html",
+  "seat_source_url": "https://historik.val.se/val/val2014/slutresultat/R/rike/valda.html",
+  "retrieved_at_utc": "2026-08-26T10:26:24Z",
+  "raw_sha256": "0afde894066694dfdeb583c539dd0ad2f0fd81893d893410202930632888de57",
+  "vote_share_definition": "national_vote_share",
+  "valid_national_votes": 6231573,
+  "total_seats": 349,
+  "party_order": [
+    "M",
+    "L",
+    "C",
+    "KD",
+    "S",
+    "V",
+    "MP",
+    "SD"
+  ],
+  "parties": {
+    "M": {
+      "votes": 1453517,
+      "vote_share_pct": 23.325,
+      "seats": 84
+    },
+    "L": {
+      "votes": 337773,
+      "vote_share_pct": 5.4203,
+      "seats": 19
+    },
+    "C": {
+      "votes": 380937,
+      "vote_share_pct": 6.113,
+      "seats": 22
+    },
+    "KD": {
+      "votes": 284806,
+      "vote_share_pct": 4.5704,
+      "seats": 16
+    },
+    "S": {
+      "votes": 1932711,
+      "vote_share_pct": 31.0148,
+      "seats": 113
+    },
+    "V": {
+      "votes": 356331,
+      "vote_share_pct": 5.7182,
+      "seats": 21
+    },
+    "MP": {
+      "votes": 429275,
+      "vote_share_pct": 6.8887,
+      "seats": 25
+    },
+    "SD": {
+      "votes": 801178,
+      "vote_share_pct": 12.8568,
+      "seats": 49
+    }
+  },
+  "other_parties": {
+    "votes": 255045,
+    "vote_share_pct": 4.0928,
+    "seats": 0
+  }
+}

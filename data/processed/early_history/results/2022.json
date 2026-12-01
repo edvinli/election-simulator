@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "role": "official_election_result",
+  "election_date": "2022-09-11",
+  "next_election_date": "2026-09-13",
+  "authority": "Valmyndigheten",
+  "certification_status": "FINAL_CERTIFIED",
+  "source_url": "https://resultat.val.se/data/resultat/val2022/RD_S.json",
+  "seat_source_url": "https://resultat.val.se/data/resultat/val2022/RD_S.json",
+  "retrieved_at_utc": "2026-08-26T10:26:24Z",
+  "raw_sha256": "b7e108ed78b247c65b62ef90fc3a7efed78eb6103476914471f5724978bccf8d",
+  "vote_share_definition": "national_vote_share",
+  "valid_national_votes": 6477970,
+  "total_seats": 349,
+  "party_order": [
+    "M",
+    "L",
+    "C",
+    "KD",
+    "S",
+    "V",
+    "MP",
+    "SD"
+  ],
+  "parties": {
+    "M": {
+      "votes": 1237428,
+      "vote_share_pct": 19.1021,
+      "seats": 68
+    },
+    "L": {
+      "votes": 298542,
+      "vote_share_pct": 4.6086,
+      "seats": 16
+    },
+    "C": {
+      "votes": 434945,
+      "vote_share_pct": 6.7142,
+      "seats": 24
+    },
+    "KD": {
+      "votes": 345712,
+      "vote_share_pct": 5.3367,
+      "seats": 19
+    },
+    "S": {
+      "votes": 1964474,
+      "vote_share_pct": 30.3255,
+      "seats": 107
+    },
+    "V": {
+      "votes": 437050,
+      "vote_share_pct": 6.7467,
+      "seats": 24
+    },
+    "MP": {
+      "votes": 329242,
+      "vote_share_pct": 5.0825,
+      "seats": 18
+    },
+    "SD": {
+      "votes": 1330325,
+      "vote_share_pct": 20.5361,
+      "seats": 73
+    }
+  },
+  "other_parties": {
+    "votes": 100252,
+    "vote_share_pct": 1.5476,
+    "seats": 0
+  }
+}

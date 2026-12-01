@@ -89,6 +89,26 @@ class EarlyGeographyTest(unittest.TestCase):
             geography.validate(raw, RESULTS)
 
 
+class ElectionResultFilesTest(unittest.TestCase):
+    def test_the_committed_files_are_exactly_what_the_raw_sources_produce(self) -> None:
+        from scripts.early_history import results
+
+        with tempfile.TemporaryDirectory() as scratch:
+            for path in results.build_results(Path(scratch)):
+                self.assertEqual(path.read_bytes(), (EXTENSION_ROOT / "results" / path.name).read_bytes(), path.name)
+
+    def test_certified_seat_distributions(self) -> None:
+        from scripts.early_history.results import seats_by_year
+
+        seats = seats_by_year()
+        self.assertEqual(seats[2006]["SD"], 0)
+        self.assertEqual(seats[2010]["SD"], 20)
+        self.assertEqual(seats[2014]["S"], 113)
+        self.assertEqual(seats[2018]["M"], 70)
+        self.assertEqual(seats[2022]["SD"], 73)
+        self.assertTrue(all(sum(by_party.values()) == 349 for by_party in seats.values()))
+
+
 class ReconstructionTreeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

@@ -13,7 +13,7 @@ from typing import Sequence
 from scripts.forecast_history.contract import write_history_json
 from scripts.poll_aggregate.config import DEFAULT_2026_RESULT_MANIFEST, DEFAULT_ELECTION_RESULTS_FILE, DEFAULT_POLLS_FILE
 
-from . import geography
+from . import geography, results
 from .aggregate_burn_in import build_burn_in_outputs
 from .history import EARLY_ELECTIONS, build_cycle_archive
 from .tree import EXTENSION_ROOT, PRODUCTION_ROOT, ROOT, build_tree
@@ -28,6 +28,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands.add_parser("aggregate", help="build the 2006-2010 aggregate rows")
     fetch = commands.add_parser("geography", help="process the 2006/2010 constituency votes")
     fetch.add_argument("--fetch", action="store_true", help="re-fetch the pages from historik.val.se first")
+    result = commands.add_parser("results", help="write the 2006-2022 result files for the website")
+    result.add_argument("--fetch", action="store_true", help="re-fetch the seat pages from historik.val.se first")
     tree = commands.add_parser("tree", help="materialize the reconstruction tree")
     tree.add_argument("destination", type=Path)
     history = commands.add_parser("history", help="reconstruct one cycle's archive")
@@ -44,6 +46,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.command == "geography":
         raw = geography.fetch(RAW_DIR) if args.fetch else RAW_DIR / geography.RAW_FILENAME
         print(geography.process(raw, DEFAULT_ELECTION_RESULTS_FILE, EXTENSION_ROOT))
+    elif args.command == "results":
+        if args.fetch:
+            results.fetch_seat_pages()
+        for path in results.build_results(EXTENSION_ROOT / "results"):
+            print(path)
     elif args.command == "tree":
         print(build_tree(args.destination))
     else:
