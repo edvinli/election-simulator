@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "role": "official_election_result",
+  "election_date": "2010-09-19",
+  "next_election_date": "2014-09-14",
+  "authority": "Valmyndigheten",
+  "certification_status": "FINAL_CERTIFIED",
+  "source_url": "https://historik.val.se/val/val2010/slutresultat/R/rike/index.html",
+  "seat_source_url": "https://historik.val.se/val/val2010/slutresultat/R/rike/valda.html",
+  "retrieved_at_utc": "2026-08-26T10:26:23Z",
+  "raw_sha256": "9c107b43c0af80281746f947b93856e9d3148320e599a12beba4096df2373103",
+  "vote_share_definition": "national_vote_share",
+  "valid_national_votes": 5960408,
+  "total_seats": 349,
+  "party_order": [
+    "M",
+    "L",
+    "C",
+    "KD",
+    "S",
+    "V",
+    "MP",
+    "SD"
+  ],
+  "parties": {
+    "M": {
+      "votes": 1791766,
+      "vote_share_pct": 30.0611,
+      "seats": 107
+    },
+    "L": {
+      "votes": 420524,
+      "vote_share_pct": 7.0553,
+      "seats": 24
+    },
+    "C": {
+      "votes": 390804,
+      "vote_share_pct": 6.5567,
+      "seats": 23
+    },
+    "KD": {
+      "votes": 333696,
+      "vote_share_pct": 5.5985,
+      "seats": 19
+    },
+    "S": {
+      "votes": 1827497,
+      "vote_share_pct": 30.6606,
+      "seats": 112
+    },
+    "V": {
+      "votes": 334053,
+      "vote_share_pct": 5.6045,
+      "seats": 19
+    },
+    "MP": {
+      "votes": 437435,
+      "vote_share_pct": 7.339,
+      "seats": 25
+    },
+    "SD": {
+      "votes": 339610,
+      "vote_share_pct": 5.6978,
+      "seats": 20
+    }
+  },
+  "other_parties": {
+    "votes": 85023,
+    "vote_share_pct": 1.4265,
+    "seats": 0
+  }
+}

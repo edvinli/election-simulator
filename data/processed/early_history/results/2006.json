@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "role": "official_election_result",
+  "election_date": "2006-09-17",
+  "next_election_date": "2010-09-19",
+  "authority": "Valmyndigheten",
+  "certification_status": "FINAL_CERTIFIED",
+  "source_url": "https://historik.val.se/val/val2006/slutlig/R/rike/roster.html",
+  "seat_source_url": "https://historik.val.se/val/val2006/slutlig/R/rike/roster.html",
+  "retrieved_at_utc": "2026-08-26T10:26:23Z",
+  "raw_sha256": "2bc2213db0803770e1881b157431ec1224c036174dc1f3d5a8cdaad76b33c8c7",
+  "vote_share_definition": "national_vote_share",
+  "valid_national_votes": 5551278,
+  "total_seats": 349,
+  "party_order": [
+    "M",
+    "L",
+    "C",
+    "KD",
+    "S",
+    "V",
+    "MP",
+    "SD"
+  ],
+  "parties": {
+    "M": {
+      "votes": 1456014,
+      "vote_share_pct": 26.2284,
+      "seats": 97
+    },
+    "L": {
+      "votes": 418395,
+      "vote_share_pct": 7.5369,
+      "seats": 28
+    },
+    "C": {
+      "votes": 437389,
+      "vote_share_pct": 7.8791,
+      "seats": 29
+    },
+    "KD": {
+      "votes": 365998,
+      "vote_share_pct": 6.593,
+      "seats": 24
+    },
+    "S": {
+      "votes": 1942625,
+      "vote_share_pct": 34.9942,
+      "seats": 130
+    },
+    "V": {
+      "votes": 324722,
+      "vote_share_pct": 5.8495,
+      "seats": 22
+    },
+    "MP": {
+      "votes": 291121,
+      "vote_share_pct": 5.2442,
+      "seats": 19
+    },
+    "SD": {
+      "votes": 162463,
+      "vote_share_pct": 2.9266,
+      "seats": 0
+    }
+  },
+  "other_parties": {
+    "votes": 152551,
+    "vote_share_pct": 2.748,
+    "seats": 0
+  }
+}
