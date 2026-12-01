@@ -105,6 +105,28 @@ chart opens in September 2006 with the polls the first forecast was built
 from. Relaxing the ten-poll minimum would change a frozen model file and is
 not done.
 
+## The archives
+
+Committed under `data/processed/early_history/archives/<year>/`, built at
+model commit `a65521f` from a clean worktree (11 workers, about 30 minutes
+per cycle on one machine). On election day, seat intervals p05–p50–p95 for the
+two blocs the chart opens on, with the certified seats in brackets, and the
+number of parties whose result lies inside its 90 % vote interval:
+
+| target | points | first point | M+KD+L+SD | S+V+MP+C | parties inside 90 % |
+|---|---|---|---|---|---|
+| 2010 | 289 | 2007-01-21 | 166–172–176 (170) | 173–177–183 (179) | 7/8 |
+| 2014 | 305 | 2010-09-26 | 147–159–168 (168) | 181–190–202 (181) | 6/8 |
+| 2018 | 305 | 2014-09-21 | 161–173–187 (174) | 162–176–188 (175) | 5/8 |
+| 2022 | 306 | 2018-09-16 | 161–173–186 (176) | 163–176–188 (173) | 8/8 |
+
+The six misses are the familiar polling errors: MP overstated in 2010 and
+2014, SD understated in 2014, S and M understated and V overstated in 2018.
+26 of 32 inside a 90 % interval is below nominal coverage even though the
+model was calibrated after these elections; the chronological noise pool has
+only two or three earlier elections to draw from for these targets. This is
+a description of the reconstruction, not a calibration result.
+
 ## Known limitations
 
 - Fixed constituency seats for 2010 and 2014 fall back to the 2026
@@ -130,5 +152,5 @@ from a clean worktree; the archive records that commit as `model_commit`.
 The website copies each archive to `files/election-simulator/history/<year>/`
 and each result to `files/election-simulator/results/<year>.json`, and lists
 both in `history/cycles.json` with their SHA-256 (`cycles` and `results`).
-The website draws archives only beside a live history for a later election
-than all of them; a live history for an archived election is drawn alone.
+The website joins every archive whose election precedes the live one; a
+live history for an election that is itself archived is drawn alone.
