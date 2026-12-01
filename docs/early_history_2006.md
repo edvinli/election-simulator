@@ -74,6 +74,20 @@ Raw file: `data/raw/early_history/val2006_2010_constituencies_votes.json`.
 For targets up to 2022 the projection's constituency totals come from the
 baseline's valid votes, so no electorate data is needed.
 
+### Election results 2006-2022
+
+The chart draws each election's certified result on its election day, and
+the 2006 result opens the axis. `results.py` writes them in the schema of
+the website's `results/2026.json`:
+
+- votes and shares from `elections/riksdag_election_results.csv`;
+- seats from Valmyndigheten: the committed 2006 national page and 2022
+  `RD_S.json`, and the 2010, 2014 and 2018 seat pages (`valda.html`) of
+  historik.val.se, stored under `data/raw/early_history/`. Each seat page
+  also lists the previous election's seats, and those must agree.
+
+Output: `data/processed/early_history/results/<year>.json`.
+
 ## Where each cycle starts
 
 | target | first point | why |
@@ -107,10 +121,14 @@ not done.
 ```sh
 uv run python -m scripts.early_history aggregate          # burn-in rows
 uv run python -m scripts.early_history geography [--fetch]  # 2006/2010 votes
+uv run python -m scripts.early_history results [--fetch]    # 2006-2022 results
 uv run python -m scripts.early_history history --election 2010-09-19 --workers 11
 ```
 
 `history` writes `data/processed/early_history/archives/<year>/coalition-timeseries.json`
 from a clean worktree; the archive records that commit as `model_commit`.
 The website copies each archive to `files/election-simulator/history/<year>/`
-and lists it in `history/cycles.json` with its SHA-256.
+and each result to `files/election-simulator/results/<year>.json`, and lists
+both in `history/cycles.json` with their SHA-256 (`cycles` and `results`).
+The website draws archives only beside a live history for a later election
+than all of them; a live history for an archived election is drawn alone.
