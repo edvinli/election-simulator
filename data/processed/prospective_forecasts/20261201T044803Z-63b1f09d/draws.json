@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "artifact": "ElectionSimulator exact prospective predictive draws",
+  "generation_id": "20261201T044803Z-63b1f09d",
+  "snapshot_id": "63b1f09d7e97622a61eae28892764d87575c42cd6f05f7b2163c5f87a71852ea",
+  "as_of": "2026-12-01",
+  "election_date": "2030-09-08",
+  "generated_at_utc": null,
+  "model": {
+    "name": "ElectionSimulator",
+    "version": "1.2.1-rc1"
+  },
+  "source_git_commit": "aba8513b3ac4fd4dc36c5c483af454be8e63c99d",
+  "source_worktree_clean": true,
+  "seed": 12345,
+  "samples": 100000,
+  "vote_share_unit": "percentage_points",
+  "vote_party_order": [
+    "M",
+    "L",
+    "C",
+    "KD",
+    "S",
+    "V",
+    "MP",
+    "SD",
+    "REST"
+  ],
+  "seat_party_order": [
+    "M",
+    "L",
+    "C",
+    "KD",
+    "S",
+    "V",
+    "MP",
+    "SD"
+  ],
+  "deterministic_payload_sha256": "dc7ce3fd7be4d822b0296cd03bc906056cc2d0f2a6ee21160e6c26f8f236999f",
+  "arrays": {
+    "vote_shares_pct": {
+      "dtype": "<f8",
+      "shape": [
+        100000,
+        9
+      ],
+      "sha256": "a97e2000b73cc8a991ad6798bf6d2f7aa33141352ea1ede82c1a38c7360271ef"
+    },
+    "seats": {
+      "dtype": "<i8",
+      "shape": [
+        100000,
+        8
+      ],
+      "sha256": "048b71cb30f78b4560a91a479449994b3e38689a66fdc9f0bf4368605f2f8fa9"
+    }
+  },
+  "draws_file_sha256": "ee39c97d459d365b00d970ab79be4e41f5abcb98cbf8fd726fca1a406eff23dd",
+  "runtime": {
+    "python_version": "3.12.16",
+    "python_implementation": "CPython",
+    "numpy_version": "2.5.2"
+  },
+  "draw_semantics": "Exact joint matrices emitted by the certified production SimulationResult; no draws are reconstructed from published quantiles."
+}
