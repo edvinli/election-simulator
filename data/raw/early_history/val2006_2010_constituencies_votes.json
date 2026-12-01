@@ -1,0 +1,1199 @@
+{
+  "constituencies": {
+    "01": {
+      "check_2006_page": {
+        "valid_votes": 482455,
+        "votes": {
+          "C": 27257,
+          "FP": 48476,
+          "KD": 24327,
+          "M": 169211,
+          "MP": 45030,
+          "S": 111765,
+          "V": 35616
+        }
+      },
+      "name": "Stockholms kommun",
+      "valid_votes_2006": 482455,
+      "valid_votes_2010": 534887,
+      "votes_2006": {
+        "C": 27257,
+        "FP": 48476,
+        "KD": 24327,
+        "M": 169211,
+        "MP": 45030,
+        "S": 111765,
+        "SD": 7912,
+        "V": 35616,
+        "ÖVR": 12861
+      },
+      "votes_2010": {
+        "C": 33895,
+        "FP": 45939,
+        "KD": 28244,
+        "M": 183421,
+        "MP": 65351,
+        "S": 111688,
+        "SD": 16950,
+        "V": 39565,
+        "ÖVR": 9834
+      }
+    },
+    "02": {
+      "check_2006_page": {
+        "valid_votes": 657224,
+        "votes": {
+          "C": 34998,
+          "FP": 60178,
+          "KD": 43792,
+          "M": 252100,
+          "MP": 36365,
+          "S": 171901,
+          "V": 31161
+        }
+      },
+      "name": "Stockholms län",
+      "valid_votes_2006": 657224,
+      "valid_votes_2010": 716349,
+      "votes_2006": {
+        "C": 34998,
+        "FP": 60178,
+        "KD": 43792,
+        "M": 252100,
+        "MP": 36365,
+        "S": 171901,
+        "SD": 12471,
+        "V": 31161,
+        "ÖVR": 14258
+      },
+      "votes_2010": {
+        "C": 41369,
+        "FP": 59461,
+        "KD": 44880,
+        "M": 286249,
+        "MP": 53788,
+        "S": 159222,
+        "SD": 29886,
+        "V": 31617,
+        "ÖVR": 9877
+      }
+    },
+    "03": {
+      "check_2006_page": {
+        "valid_votes": 196389,
+        "votes": {
+          "C": 19340,
+          "FP": 17929,
+          "KD": 12976,
+          "M": 52016,
+          "MP": 12312,
+          "S": 60674,
+          "V": 11240
+        }
+      },
+      "name": "Uppsala län",
+      "valid_votes_2006": 196389,
+      "valid_votes_2010": 215030,
+      "votes_2006": {
+        "C": 19340,
+        "FP": 17929,
+        "KD": 12976,
+        "M": 52016,
+        "MP": 12312,
+        "S": 60674,
+        "SD": 4483,
+        "V": 11240,
+        "ÖVR": 5419
+      },
+      "votes_2010": {
+        "C": 17838,
+        "FP": 16878,
+        "KD": 12265,
+        "M": 64750,
+        "MP": 18993,
+        "S": 58862,
+        "SD": 10003,
+        "V": 11845,
+        "ÖVR": 3596
+      }
+    },
+    "04": {
+      "check_2006_page": {
+        "valid_votes": 159750,
+        "votes": {
+          "C": 10942,
+          "FP": 10843,
+          "KD": 9950,
+          "M": 37350,
+          "MP": 8218,
+          "S": 67458,
+          "V": 7830
+        }
+      },
+      "name": "Södermanlands län",
+      "valid_votes_2006": 159750,
+      "valid_votes_2010": 171427,
+      "votes_2006": {
+        "C": 10942,
+        "FP": 10843,
+        "KD": 9950,
+        "M": 37350,
+        "MP": 8218,
+        "S": 67458,
+        "SD": 4050,
+        "V": 7830,
+        "ÖVR": 3109
+      },
+      "votes_2010": {
+        "C": 9850,
+        "FP": 11299,
+        "KD": 8095,
+        "M": 47889,
+        "MP": 13065,
+        "S": 59463,
+        "SD": 11370,
+        "V": 8637,
+        "ÖVR": 1759
+      }
+    },
+    "05": {
+      "check_2006_page": {
+        "valid_votes": 262168,
+        "votes": {
+          "C": 19884,
+          "FP": 17117,
+          "KD": 18831,
+          "M": 65037,
+          "MP": 13402,
+          "S": 98062,
+          "V": 13628
+        }
+      },
+      "name": "Östergötlands län",
+      "valid_votes_2006": 262168,
+      "valid_votes_2010": 279741,
+      "votes_2006": {
+        "C": 19884,
+        "FP": 17117,
+        "KD": 18831,
+        "M": 65037,
+        "MP": 13402,
+        "S": 98062,
+        "SD": 6088,
+        "V": 13628,
+        "ÖVR": 10119
+      },
+      "votes_2010": {
+        "C": 17561,
+        "FP": 19017,
+        "KD": 16357,
+        "M": 80141,
+        "MP": 21225,
+        "S": 92164,
+        "SD": 14862,
+        "V": 14242,
+        "ÖVR": 4172
+      }
+    },
+    "06": {
+      "check_2006_page": {
+        "valid_votes": 205300,
+        "votes": {
+          "C": 17290,
+          "FP": 10982,
+          "KD": 32946,
+          "M": 45302,
+          "MP": 7070,
+          "S": 72757,
+          "V": 8734
+        }
+      },
+      "name": "Jönköpings län",
+      "valid_votes_2006": 205300,
+      "valid_votes_2010": 216564,
+      "votes_2006": {
+        "C": 17290,
+        "FP": 10982,
+        "KD": 32946,
+        "M": 45302,
+        "MP": 7070,
+        "S": 72757,
+        "SD": 6514,
+        "V": 8734,
+        "ÖVR": 3705
+      },
+      "votes_2010": {
+        "C": 16859,
+        "FP": 12134,
+        "KD": 27822,
+        "M": 57901,
+        "MP": 11438,
+        "S": 66316,
+        "SD": 13888,
+        "V": 8775,
+        "ÖVR": 1431
+      }
+    },
+    "07": {
+      "check_2006_page": {
+        "valid_votes": 111327,
+        "votes": {
+          "C": 12562,
+          "FP": 6381,
+          "KD": 8824,
+          "M": 27454,
+          "MP": 4695,
+          "S": 40056,
+          "V": 5481
+        }
+      },
+      "name": "Kronobergs län",
+      "valid_votes_2006": 111327,
+      "valid_votes_2010": 116513,
+      "votes_2006": {
+        "C": 12562,
+        "FP": 6381,
+        "KD": 8824,
+        "M": 27454,
+        "MP": 4695,
+        "S": 40056,
+        "SD": 3840,
+        "V": 5481,
+        "ÖVR": 2034
+      },
+      "votes_2010": {
+        "C": 11559,
+        "FP": 6667,
+        "KD": 7111,
+        "M": 34762,
+        "MP": 7044,
+        "S": 35555,
+        "SD": 7424,
+        "V": 5380,
+        "ÖVR": 1011
+      }
+    },
+    "08": {
+      "check_2006_page": {
+        "valid_votes": 147531,
+        "votes": {
+          "C": 16306,
+          "FP": 7680,
+          "KD": 10513,
+          "M": 31430,
+          "MP": 5687,
+          "S": 61007,
+          "V": 7426
+        }
+      },
+      "name": "Kalmar län",
+      "valid_votes_2006": 147531,
+      "valid_votes_2010": 154736,
+      "votes_2006": {
+        "C": 16306,
+        "FP": 7680,
+        "KD": 10513,
+        "M": 31430,
+        "MP": 5687,
+        "S": 61007,
+        "SD": 4675,
+        "V": 7426,
+        "ÖVR": 2807
+      },
+      "votes_2010": {
+        "C": 13829,
+        "FP": 7847,
+        "KD": 9341,
+        "M": 41631,
+        "MP": 8713,
+        "S": 55116,
+        "SD": 8964,
+        "V": 7679,
+        "ÖVR": 1616
+      }
+    },
+    "09": {
+      "check_2006_page": {
+        "valid_votes": 35750,
+        "votes": {
+          "C": 6883,
+          "FP": 1554,
+          "KD": 1374,
+          "M": 7715,
+          "MP": 2237,
+          "S": 12464,
+          "V": 2145
+        }
+      },
+      "name": "Gotlands län",
+      "valid_votes_2006": 35750,
+      "valid_votes_2010": 38640,
+      "votes_2006": {
+        "C": 6883,
+        "FP": 1554,
+        "KD": 1374,
+        "M": 7715,
+        "MP": 2237,
+        "S": 12464,
+        "SD": 566,
+        "V": 2145,
+        "ÖVR": 812
+      },
+      "votes_2010": {
+        "C": 5657,
+        "FP": 1785,
+        "KD": 1128,
+        "M": 9731,
+        "MP": 3259,
+        "S": 12855,
+        "SD": 1225,
+        "V": 2342,
+        "ÖVR": 658
+      }
+    },
+    "10": {
+      "check_2006_page": {
+        "valid_votes": 95781,
+        "votes": {
+          "C": 6855,
+          "FP": 6105,
+          "KD": 4964,
+          "M": 21109,
+          "MP": 3505,
+          "S": 40532,
+          "V": 5193
+        }
+      },
+      "name": "Blekinge län",
+      "valid_votes_2006": 95781,
+      "valid_votes_2010": 100162,
+      "votes_2006": {
+        "C": 6855,
+        "FP": 6105,
+        "KD": 4964,
+        "M": 21109,
+        "MP": 3505,
+        "S": 40532,
+        "SD": 5945,
+        "V": 5193,
+        "ÖVR": 1573
+      },
+      "votes_2010": {
+        "C": 5771,
+        "FP": 5431,
+        "KD": 3973,
+        "M": 27387,
+        "MP": 5289,
+        "S": 36520,
+        "SD": 9830,
+        "V": 5075,
+        "ÖVR": 886
+      }
+    },
+    "11": {
+      "check_2006_page": {
+        "valid_votes": 155302,
+        "votes": {
+          "C": 4475,
+          "FP": 13769,
+          "KD": 5373,
+          "M": 44232,
+          "MP": 9425,
+          "S": 54732,
+          "V": 8468
+        }
+      },
+      "name": "Malmö kommun",
+      "valid_votes_2006": 155302,
+      "valid_votes_2010": 169108,
+      "votes_2006": {
+        "C": 4475,
+        "FP": 13769,
+        "KD": 5373,
+        "M": 44232,
+        "MP": 9425,
+        "S": 54732,
+        "SD": 7708,
+        "V": 8468,
+        "ÖVR": 7120
+      },
+      "votes_2010": {
+        "C": 4795,
+        "FP": 11768,
+        "KD": 5274,
+        "M": 55160,
+        "MP": 14861,
+        "S": 48450,
+        "SD": 13256,
+        "V": 10118,
+        "ÖVR": 5426
+      }
+    },
+    "12": {
+      "check_2006_page": {
+        "valid_votes": 161931,
+        "votes": {
+          "C": 9184,
+          "FP": 13757,
+          "KD": 7869,
+          "M": 46393,
+          "MP": 5961,
+          "S": 56580,
+          "V": 5409
+        }
+      },
+      "name": "Skåne läns västra",
+      "valid_votes_2006": 161931,
+      "valid_votes_2010": 173435,
+      "votes_2006": {
+        "C": 9184,
+        "FP": 13757,
+        "KD": 7869,
+        "M": 46393,
+        "MP": 5961,
+        "S": 56580,
+        "SD": 11549,
+        "V": 5409,
+        "ÖVR": 5229
+      },
+      "votes_2010": {
+        "C": 8164,
+        "FP": 13967,
+        "KD": 6989,
+        "M": 58628,
+        "MP": 9869,
+        "S": 49900,
+        "SD": 17448,
+        "V": 5847,
+        "ÖVR": 2623
+      }
+    },
+    "13": {
+      "check_2006_page": {
+        "valid_votes": 211334,
+        "votes": {
+          "C": 12751,
+          "FP": 19422,
+          "KD": 10125,
+          "M": 69959,
+          "MP": 10081,
+          "S": 63975,
+          "V": 7297
+        }
+      },
+      "name": "Skåne läns södra",
+      "valid_votes_2006": 211334,
+      "valid_votes_2010": 228526,
+      "votes_2006": {
+        "C": 12751,
+        "FP": 19422,
+        "KD": 10125,
+        "M": 69959,
+        "MP": 10081,
+        "S": 63975,
+        "SD": 11272,
+        "V": 7297,
+        "ÖVR": 6452
+      },
+      "votes_2010": {
+        "C": 12717,
+        "FP": 19622,
+        "KD": 9916,
+        "M": 87893,
+        "MP": 16176,
+        "S": 50557,
+        "SD": 19923,
+        "V": 7597,
+        "ÖVR": 4125
+      }
+    },
+    "14": {
+      "check_2006_page": {
+        "valid_votes": 178664,
+        "votes": {
+          "C": 14836,
+          "FP": 12673,
+          "KD": 11993,
+          "M": 48946,
+          "MP": 6051,
+          "S": 62794,
+          "V": 6116
+        }
+      },
+      "name": "Skåne läns norra och östra",
+      "valid_votes_2006": 178664,
+      "valid_votes_2010": 190154,
+      "votes_2006": {
+        "C": 14836,
+        "FP": 12673,
+        "KD": 11993,
+        "M": 48946,
+        "MP": 6051,
+        "S": 62794,
+        "SD": 10061,
+        "V": 6116,
+        "ÖVR": 5194
+      },
+      "votes_2010": {
+        "C": 12871,
+        "FP": 12677,
+        "KD": 9420,
+        "M": 60930,
+        "MP": 10195,
+        "S": 54529,
+        "SD": 21312,
+        "V": 6113,
+        "ÖVR": 2107
+      }
+    },
+    "15": {
+      "check_2006_page": {
+        "valid_votes": 179470,
+        "votes": {
+          "C": 18589,
+          "FP": 13798,
+          "KD": 11987,
+          "M": 53257,
+          "MP": 7236,
+          "S": 56747,
+          "V": 7110
+        }
+      },
+      "name": "Hallands län",
+      "valid_votes_2006": 179470,
+      "valid_votes_2010": 195565,
+      "votes_2006": {
+        "C": 18589,
+        "FP": 13798,
+        "KD": 11987,
+        "M": 53257,
+        "MP": 7236,
+        "S": 56747,
+        "SD": 5223,
+        "V": 7110,
+        "ÖVR": 5523
+      },
+      "votes_2010": {
+        "C": 17178,
+        "FP": 15286,
+        "KD": 10994,
+        "M": 67878,
+        "MP": 11568,
+        "S": 52319,
+        "SD": 10507,
+        "V": 6904,
+        "ÖVR": 2931
+      }
+    },
+    "16": {
+      "check_2006_page": {
+        "valid_votes": 292726,
+        "votes": {
+          "C": 13076,
+          "FP": 29981,
+          "KD": 19698,
+          "M": 78679,
+          "MP": 24694,
+          "S": 84693,
+          "V": 25407
+        }
+      },
+      "name": "Göteborgs kommun",
+      "valid_votes_2006": 292726,
+      "valid_votes_2010": 319302,
+      "votes_2006": {
+        "C": 13076,
+        "FP": 29981,
+        "KD": 19698,
+        "M": 78679,
+        "MP": 24694,
+        "S": 84693,
+        "SD": 7455,
+        "V": 25407,
+        "ÖVR": 9043
+      },
+      "votes_2010": {
+        "C": 12183,
+        "FP": 26829,
+        "KD": 19484,
+        "M": 96981,
+        "MP": 34205,
+        "S": 80543,
+        "SD": 15608,
+        "V": 27246,
+        "ÖVR": 6223
+      }
+    },
+    "17": {
+      "check_2006_page": {
+        "valid_votes": 207718,
+        "votes": {
+          "C": 15135,
+          "FP": 19937,
+          "KD": 18101,
+          "M": 54970,
+          "MP": 10086,
+          "S": 66705,
+          "V": 10877
+        }
+      },
+      "name": "Västra Götalands läns västra",
+      "valid_votes_2006": 207718,
+      "valid_votes_2010": 225037,
+      "votes_2006": {
+        "C": 15135,
+        "FP": 19937,
+        "KD": 18101,
+        "M": 54970,
+        "MP": 10086,
+        "S": 66705,
+        "SD": 6074,
+        "V": 10877,
+        "ÖVR": 5833
+      },
+      "votes_2010": {
+        "C": 13563,
+        "FP": 20194,
+        "KD": 16525,
+        "M": 73853,
+        "MP": 15794,
+        "S": 59477,
+        "SD": 12504,
+        "V": 10506,
+        "ÖVR": 2621
+      }
+    },
+    "18": {
+      "check_2006_page": {
+        "valid_votes": 162432,
+        "votes": {
+          "C": 14471,
+          "FP": 12095,
+          "KD": 13123,
+          "M": 34427,
+          "MP": 7789,
+          "S": 62574,
+          "V": 9386
+        }
+      },
+      "name": "Västra Götalands läns norra",
+      "valid_votes_2006": 162432,
+      "valid_votes_2010": 172860,
+      "votes_2006": {
+        "C": 14471,
+        "FP": 12095,
+        "KD": 13123,
+        "M": 34427,
+        "MP": 7789,
+        "S": 62574,
+        "SD": 4532,
+        "V": 9386,
+        "ÖVR": 4035
+      },
+      "votes_2010": {
+        "C": 11449,
+        "FP": 13393,
+        "KD": 11092,
+        "M": 46582,
+        "MP": 12003,
+        "S": 56060,
+        "SD": 10513,
+        "V": 9907,
+        "ÖVR": 1861
+      }
+    },
+    "19": {
+      "check_2006_page": {
+        "valid_votes": 113271,
+        "votes": {
+          "C": 10726,
+          "FP": 7373,
+          "KD": 9093,
+          "M": 27238,
+          "MP": 4488,
+          "S": 40429,
+          "V": 6233
+        }
+      },
+      "name": "Västra Götalands läns södra",
+      "valid_votes_2006": 113271,
+      "valid_votes_2010": 121187,
+      "votes_2006": {
+        "C": 10726,
+        "FP": 7373,
+        "KD": 9093,
+        "M": 27238,
+        "MP": 4488,
+        "S": 40429,
+        "SD": 3600,
+        "V": 6233,
+        "ÖVR": 4091
+      },
+      "votes_2010": {
+        "C": 9273,
+        "FP": 8883,
+        "KD": 7745,
+        "M": 34334,
+        "MP": 7315,
+        "S": 37817,
+        "SD": 8350,
+        "V": 6136,
+        "ÖVR": 1334
+      }
+    },
+    "20": {
+      "check_2006_page": {
+        "valid_votes": 159388,
+        "votes": {
+          "C": 16655,
+          "FP": 8702,
+          "KD": 13091,
+          "M": 37484,
+          "MP": 5821,
+          "S": 61219,
+          "V": 8165
+        }
+      },
+      "name": "Västra Götalands läns östra",
+      "valid_votes_2006": 159388,
+      "valid_votes_2010": 168561,
+      "votes_2006": {
+        "C": 16655,
+        "FP": 8702,
+        "KD": 13091,
+        "M": 37484,
+        "MP": 5821,
+        "S": 61219,
+        "SD": 4883,
+        "V": 8165,
+        "ÖVR": 3368
+      },
+      "votes_2010": {
+        "C": 13914,
+        "FP": 10387,
+        "KD": 11092,
+        "M": 47049,
+        "MP": 9440,
+        "S": 57095,
+        "SD": 9725,
+        "V": 8223,
+        "ÖVR": 1636
+      }
+    },
+    "21": {
+      "check_2006_page": {
+        "valid_votes": 168426,
+        "votes": {
+          "C": 16808,
+          "FP": 10061,
+          "KD": 9823,
+          "M": 35201,
+          "MP": 6519,
+          "S": 70754,
+          "V": 10810
+        }
+      },
+      "name": "Värmlands län",
+      "valid_votes_2006": 168426,
+      "valid_votes_2010": 177215,
+      "votes_2006": {
+        "C": 16808,
+        "FP": 10061,
+        "KD": 9823,
+        "M": 35201,
+        "MP": 6519,
+        "S": 70754,
+        "SD": 4825,
+        "V": 10810,
+        "ÖVR": 3625
+      },
+      "votes_2010": {
+        "C": 13379,
+        "FP": 10652,
+        "KD": 8312,
+        "M": 45578,
+        "MP": 9997,
+        "S": 68520,
+        "SD": 8502,
+        "V": 10231,
+        "ÖVR": 2044
+      }
+    },
+    "22": {
+      "check_2006_page": {
+        "valid_votes": 171303,
+        "votes": {
+          "C": 12781,
+          "FP": 11340,
+          "KD": 12290,
+          "M": 32222,
+          "MP": 7833,
+          "S": 73854,
+          "V": 10408
+        }
+      },
+      "name": "Örebro län",
+      "valid_votes_2006": 171303,
+      "valid_votes_2010": 182378,
+      "votes_2006": {
+        "C": 12781,
+        "FP": 11340,
+        "KD": 12290,
+        "M": 32222,
+        "MP": 7833,
+        "S": 73854,
+        "SD": 6522,
+        "V": 10408,
+        "ÖVR": 4053
+      },
+      "votes_2010": {
+        "C": 9807,
+        "FP": 11415,
+        "KD": 11235,
+        "M": 43791,
+        "MP": 11846,
+        "S": 70818,
+        "SD": 11136,
+        "V": 10311,
+        "ÖVR": 2019
+      }
+    },
+    "23": {
+      "check_2006_page": {
+        "valid_votes": 148299,
+        "votes": {
+          "C": 10186,
+          "FP": 12076,
+          "KD": 8502,
+          "M": 34533,
+          "MP": 6308,
+          "S": 59014,
+          "V": 9211
+        }
+      },
+      "name": "Västmanlands län",
+      "valid_votes_2006": 148299,
+      "valid_votes_2010": 160143,
+      "votes_2006": {
+        "C": 10186,
+        "FP": 12076,
+        "KD": 8502,
+        "M": 34533,
+        "MP": 6308,
+        "S": 59014,
+        "SD": 3717,
+        "V": 9211,
+        "ÖVR": 4752
+      },
+      "votes_2010": {
+        "C": 8266,
+        "FP": 12016,
+        "KD": 7406,
+        "M": 43462,
+        "MP": 9459,
+        "S": 58222,
+        "SD": 9992,
+        "V": 9154,
+        "ÖVR": 2166
+      }
+    },
+    "24": {
+      "check_2006_page": {
+        "valid_votes": 169110,
+        "votes": {
+          "C": 18197,
+          "FP": 8681,
+          "KD": 9159,
+          "M": 35615,
+          "MP": 7361,
+          "S": 68218,
+          "V": 11251
+        }
+      },
+      "name": "Dalarnas län",
+      "valid_votes_2006": 169110,
+      "valid_votes_2010": 179168,
+      "votes_2006": {
+        "C": 18197,
+        "FP": 8681,
+        "KD": 9159,
+        "M": 35615,
+        "MP": 7361,
+        "S": 68218,
+        "SD": 4723,
+        "V": 11251,
+        "ÖVR": 5905
+      },
+      "votes_2010": {
+        "C": 14086,
+        "FP": 8747,
+        "KD": 7925,
+        "M": 44997,
+        "MP": 10652,
+        "S": 67139,
+        "SD": 12470,
+        "V": 10533,
+        "ÖVR": 2619
+      }
+    },
+    "25": {
+      "check_2006_page": {
+        "valid_votes": 167728,
+        "votes": {
+          "C": 18675,
+          "FP": 8947,
+          "KD": 8600,
+          "M": 30923,
+          "MP": 7275,
+          "S": 69959,
+          "V": 13314
+        }
+      },
+      "name": "Gävleborgs län",
+      "valid_votes_2006": 167728,
+      "valid_votes_2010": 177248,
+      "votes_2006": {
+        "C": 18675,
+        "FP": 8947,
+        "KD": 8600,
+        "M": 30923,
+        "MP": 7275,
+        "S": 69959,
+        "SD": 5017,
+        "V": 13314,
+        "ÖVR": 5018
+      },
+      "votes_2010": {
+        "C": 12982,
+        "FP": 9444,
+        "KD": 7235,
+        "M": 41009,
+        "MP": 10918,
+        "S": 67893,
+        "SD": 12616,
+        "V": 12814,
+        "ÖVR": 2337
+      }
+    },
+    "26": {
+      "check_2006_page": {
+        "valid_votes": 153417,
+        "votes": {
+          "C": 16197,
+          "FP": 8288,
+          "KD": 8674,
+          "M": 26319,
+          "MP": 5871,
+          "S": 70515,
+          "V": 10229
+        }
+      },
+      "name": "Västernorrlands län",
+      "valid_votes_2006": 153417,
+      "valid_votes_2010": 159975,
+      "votes_2006": {
+        "C": 16197,
+        "FP": 8288,
+        "KD": 8674,
+        "M": 26319,
+        "MP": 5871,
+        "S": 70515,
+        "SD": 3400,
+        "V": 10229,
+        "ÖVR": 3924
+      },
+      "votes_2010": {
+        "C": 11185,
+        "FP": 8253,
+        "KD": 6983,
+        "M": 34550,
+        "MP": 8757,
+        "S": 70341,
+        "SD": 7264,
+        "V": 9642,
+        "ÖVR": 3000
+      }
+    },
+    "27": {
+      "check_2006_page": {
+        "valid_votes": 78018,
+        "votes": {
+          "C": 13111,
+          "FP": 3226,
+          "KD": 2914,
+          "M": 13753,
+          "MP": 3907,
+          "S": 31322,
+          "V": 6484
+        }
+      },
+      "name": "Jämtlands län",
+      "valid_votes_2006": 78018,
+      "valid_votes_2010": 81936,
+      "votes_2006": {
+        "C": 13111,
+        "FP": 3226,
+        "KD": 2914,
+        "M": 13753,
+        "MP": 3907,
+        "S": 31322,
+        "SD": 1224,
+        "V": 6484,
+        "ÖVR": 2077
+      },
+      "votes_2010": {
+        "C": 10487,
+        "FP": 3155,
+        "KD": 2340,
+        "M": 18193,
+        "MP": 5339,
+        "S": 33013,
+        "SD": 3122,
+        "V": 5340,
+        "ÖVR": 947
+      }
+    },
+    "28": {
+      "check_2006_page": {
+        "valid_votes": 162490,
+        "votes": {
+          "C": 19154,
+          "FP": 10310,
+          "KD": 10497,
+          "M": 22213,
+          "MP": 9544,
+          "S": 71260,
+          "V": 13599
+        }
+      },
+      "name": "Västerbottens län",
+      "valid_votes_2006": 162490,
+      "valid_votes_2010": 170598,
+      "votes_2006": {
+        "C": 19154,
+        "FP": 10310,
+        "KD": 10497,
+        "M": 22213,
+        "MP": 9544,
+        "S": 71260,
+        "SD": 1832,
+        "V": 13599,
+        "ÖVR": 4081
+      },
+      "votes_2010": {
+        "C": 12699,
+        "FP": 10296,
+        "KD": 9125,
+        "M": 30184,
+        "MP": 12246,
+        "S": 72008,
+        "SD": 4651,
+        "V": 17034,
+        "ÖVR": 2355
+      }
+    },
+    "29": {
+      "check_2006_page": {
+        "valid_votes": 156576,
+        "votes": {
+          "C": 10065,
+          "FP": 6714,
+          "KD": 6589,
+          "M": 20926,
+          "MP": 6350,
+          "S": 80605,
+          "V": 16494
+        }
+      },
+      "name": "Norrbottens län",
+      "valid_votes_2006": 156576,
+      "valid_votes_2010": 163963,
+      "votes_2006": {
+        "C": 10065,
+        "FP": 6714,
+        "KD": 6589,
+        "M": 20926,
+        "MP": 6350,
+        "S": 80605,
+        "SD": 2302,
+        "V": 16494,
+        "ÖVR": 6531
+      },
+      "votes_2010": {
+        "C": 7618,
+        "FP": 7082,
+        "KD": 5388,
+        "M": 26852,
+        "MP": 8630,
+        "S": 85035,
+        "SD": 6309,
+        "V": 15240,
+        "ÖVR": 1809
+      }
+    }
+  },
+  "page_sha256": {
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/01/roster.html": "539ae60280f5970f9f74c55a53852d89cbed575264f529d37224f5d9c671025c",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/02/roster.html": "b98607d39190ba34179729a4418337b6564b96701da660dc079109f3f3cc9457",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/03/roster.html": "5fbb9f768b31c533c3ef0d08ab4100c060085228d1e9872f8b8941f82a4abe99",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/04/roster.html": "9975fe78e799243256776afa64153cc9847043c7349f4e99eca56a71b92a3b10",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/05/roster.html": "e849659de794ab6ce8900c548ed1e34ce9351088bbd9997b3f4a9a99a03c8088",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/06/roster.html": "207ba6385bf409725909e5b73fd5e8ff9dd5f8658c43d31a51a6135af6d118cd",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/07/roster.html": "2c92849eddfd9f0b55cfc33870aa0f89694b1de00ac3c4a71bb0383235a10425",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/08/roster.html": "cb4bb2ba989959e3ce27c45a76434c7d822181594cdf49fca0efe7d98bb9db56",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/09/roster.html": "aab495d4033a3f8a5b1635c7ee1ed64cb4c0715af70c60b3411a604873ecf742",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/10/roster.html": "e5df4b3294eb650536633a0a9ac7671b46338689ccad4c1b7f17c89d450ba76b",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/11/roster.html": "bfc0fdee1ea7f751d98ee25577832d7c2a47367edc7624d6693d08fe2df87d27",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/12/roster.html": "3adc3ecd09f05abf3df0648075de691b07b9592cc09f40db6eafce3e5ed2733c",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/13/roster.html": "b28af2e6c47fcb8d5e332a2c57552d16750b6aa9f5a7a3825de424db076347a5",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/14/roster.html": "caf6fc67e2fcc526f3e9b106d1c3112bc4259d691b81019afda384f1ee5e8e46",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/15/roster.html": "d9a54cc4a8adafeebfcf9a03b1e477f77619d33dca2182c97bfb33d228b84b7c",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/16/roster.html": "512f9330937b8e491547b370290e5ac599004b155e9fda7d481ebe11f20dbeb6",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/17/roster.html": "43998a44b17a65032baa4da40cb11fba24a45e2c2ca8f90d655cf927b581696f",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/18/roster.html": "269c427becc61736c964ed7d5a4e12c10d9bfe3ba56cfbe413aa67c45e858519",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/19/roster.html": "3bd615ab18f65d2a794e1953f51d2f57fa48ca5ee4629e113992f62c4571b7da",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/20/roster.html": "56756bddc892db4acd482a62707b47ed29549276a2bd0b3b1f8f489c732ef8d6",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/21/roster.html": "5b193d4dbdb2ea211b26f0455fe1aa8eb5e39ca172b27a3492c2668250f64835",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/22/roster.html": "c5d25d342d7094fe561d4984e7477989c88c5e7e50794cd343d900d8678ff08e",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/23/roster.html": "ef3c962e09650dc4f166ceac04da581e141682b854fda0255c61ce693083071a",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/24/roster.html": "ff23d0cccc380fcbf00cbdf125b0ea2c5a83004de012a2071f17b52befd8a7e8",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/25/roster.html": "67b847fbdb233771820ebfea4944946fbe050ecda16d837980ae020848d96b46",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/26/roster.html": "87329f66e9a484de45b20576b59225982f4afad8a38f8d90474f32a895627883",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/27/roster.html": "019d34c534172e29eb64645548e73b115f384f69c6ccecdc5b0e10455642e945",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/28/roster.html": "4d5be3a54ffcdc48ed8b32aa2b3a731cc450fe0eabf4586982632fdd5b0dba58",
+    "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/29/roster.html": "beb8a65be99069aded3453c3920736189b790da45fbc6dcb551728ed92228343",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/01/index.html": "5fed2d878427ea2b5160e51fb1dd335e2397663e06836a83268f283948caca4a",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/02/index.html": "3a19a1a1ea5a77f66cc23de0b014a275b4692d559ab83a9d04166074fbc11034",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/03/index.html": "b0422e7520bc12752028d06d5b42089a8ddde814cd903ff94d897265dafd125a",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/04/index.html": "59140fd391d8092af43aad5556016ce65edfe41816b936e896c489ccfe792e36",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/05/index.html": "d27c09aa3acc38b83ec01672818ac6a3ba4ddefaa18775870897da645b90e5ba",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/06/index.html": "5391c3971abd7eafa805ff8dcfcbe246076e6c18035870fe7d8b5b1c35af2e74",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/07/index.html": "bb7bc32274a6350a398582d45a6e806c6cacd4b0e15624690f67cd22c0994042",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/08/index.html": "51938b512bbce4f0c315b873a5ebb49ecde0b7e9390fb25de515c386782d5f86",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/09/index.html": "afec49463b74008b761d655584101fb7f0e5e778c3815e3967dc3a31fdd17419",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/10/index.html": "084aa9b79d9502e19950ef928af6a4b67e50e887b22b169b63f29fff11960aec",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/11/index.html": "3b693a8911cf87e5ff8be9430b4dba3b3846093ae926cbf7e9ed5cc7b3b0aa32",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/12/index.html": "2fbcee7b5bcca2c0a724db4785dd5c7895110072a1de63461120314987edbae2",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/13/index.html": "6ca0f2132e73cb83da72bf0df42d079ba2dc15d9573f31976aa441a75363847e",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/14/index.html": "355a206fd7217e976756dbe5f94d83f5a7a183962aa0c232b6df280776feb4a8",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/15/index.html": "cca6c6e6ff8cee5720804980741de4ff033fed133f091ec038451f65fe75784a",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/16/index.html": "c602da69fce4677c31514737d169141c8af84e3d8340dc5942d5b917c18fc53c",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/17/index.html": "1b7251efea719560ecc9034de4f52f90e3dc1921a7b9375da2dbdaede78c2444",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/18/index.html": "e0a54036411509393c41c757c81ded21627863547880c41136e1af8271240835",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/19/index.html": "a1f4a19a657f09fe22d14461c11c924ea4c18eab23905cd16af86f46be73bdaa",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/20/index.html": "cfe040670c9783506a39699e3b9bc8b3b56279c494889ce966b4de9f62135df1",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/21/index.html": "d51f5a581d90d185a9b5b63267e5d607ef0a2f3e80e4dad6964e11393c81f361",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/22/index.html": "344989186e2225ccc63104c8baab0a8efac79f79e828971e6bd8efbfc7222609",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/23/index.html": "861f629a4af7fe9ed3cb7ed095983cf8e0bfae3f319424109a9917c984af1d0c",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/24/index.html": "be1dc3a2695d830963e64a9d10cc94eef0b4f51518d489631d82d1e530e8a1ef",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/25/index.html": "25762d6c1f4b20b99db05071b0509345565f0ccfd2fe015b96f2f1dc81049309",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/26/index.html": "01522184e8290b1ee8eb5b5e9cedaa40a38fab5daba15957c1f8a7e67d520ef4",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/27/index.html": "124fa33ad6585c1b7b22219023eeb029c3ede258f0df85a12ab906ca77ca82c2",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/28/index.html": "41f289f2ea7c7adefe49aa63a119b15d4cd8da52603f13af56d3bcb9b08186de",
+    "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/29/index.html": "b049f38582ebb01c15e36815c8f5c731b31262fc2ae86848ffcd7d9f8dac840b"
+  },
+  "retrieved_at_utc": "2026-12-01T16:19:05+00:00",
+  "source": "Valmyndigheten, historik.val.se",
+  "url_2006": "https://historik.val.se/val/val2006/slutlig/R/riksdagsvalkrets/{code}/roster.html",
+  "url_2010": "https://historik.val.se/val/val2010/slutresultat/R/rvalkrets/{code}/index.html"
+}
