@@ -5486,9 +5486,9 @@
    "url": "https://data.riksdagen.se/dataset/votering/votering-202526.json.zip"
   },
   "votering-202627.json.zip": {
-   "bytes": 251231,
-   "retrieved_at_utc": "2026-11-30T19:45:12Z",
-   "sha256": "33df653cb5a370424585df17b595c0a83197bb8d144a3e874ca7a6a38fe3e353",
+   "bytes": 266690,
+   "retrieved_at_utc": "2026-12-02T03:34:20Z",
+   "sha256": "d46fc90f074acdb76f40c514e806fc0944947ebd5a3dc9cd0ff8c85e6f311e27",
    "url": "https://data.riksdagen.se/dataset/votering/votering-202627.json.zip"
   },
   "votering-meta-202223-1238B135-3B17-41B6-9AF5-42A2D6A0BF13.json": {
@@ -5586,12 +5586,6 @@
    "retrieved_at_utc": "2026-11-19T17:12:12Z",
    "sha256": "b0cdca2cbbd5ea6ec2c3f8ab4e9cd91853ec0f6e7f326e473210c7fffb349b5b",
    "url": "https://data.riksdagen.se/voteringlista/?rm=2025%2F26&sz=20000&utformat=json&gruppering=votering_id"
-  },
-  "voteringlista-202627-bet-1130-1.json": {
-   "bytes": 280595,
-   "retrieved_at_utc": "2026-11-30T19:45:14Z",
-   "sha256": "66fc4e2e76d4d82c5c866025eabf3a4e6d245cf32cefa7a90c3879ad0b40dd1d",
-   "url": "https://data.riksdagen.se/voteringlista/?rm=2026%2F27&bet=1130-1&sz=20000&utformat=json&gruppering="
   },
   "voteringlista-202627-register.json": {
    "bytes": 3385,
