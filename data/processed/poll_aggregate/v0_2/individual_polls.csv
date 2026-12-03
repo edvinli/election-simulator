@@ -1,4 +1,12 @@
 poll_id,pollster,pollster_original,interview_start,interview_end,publication_date,party,support,source_value,support_status,sample_size,poll_method,source_url,retrieved_at,metadata_source_url,metadata_retrieved_at,metadata_match_status,metadata_row_source_references_json
+swp-2b7e24cf095f465f5b12,Infostat,Infostat,2026-11-25,2026-12-02,2026-12-03,M,25.9,25.9,reported,1740,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-2b7e24cf095f465f5b12,Infostat,Infostat,2026-11-25,2026-12-02,2026-12-03,L,3.2,3.2,reported,1740,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-2b7e24cf095f465f5b12,Infostat,Infostat,2026-11-25,2026-12-02,2026-12-03,C,3.6,3.6,reported,1740,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-2b7e24cf095f465f5b12,Infostat,Infostat,2026-11-25,2026-12-02,2026-12-03,KD,5.4,5.4,reported,1740,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-2b7e24cf095f465f5b12,Infostat,Infostat,2026-11-25,2026-12-02,2026-12-03,S,26.0,26.0,reported,1740,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-2b7e24cf095f465f5b12,Infostat,Infostat,2026-11-25,2026-12-02,2026-12-03,V,8.6,8.6,reported,1740,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-2b7e24cf095f465f5b12,Infostat,Infostat,2026-11-25,2026-12-02,2026-12-03,MP,8.4,8.4,reported,1740,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-2b7e24cf095f465f5b12,Infostat,Infostat,2026-11-25,2026-12-02,2026-12-03,SD,18.0,18.0,reported,1740,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
 swp-41076c089a7a7f641fb4,Indikator,Indikator,2026-11-04,2026-11-22,2026-11-25,M,25.3,25.3,reported,1537,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
 swp-41076c089a7a7f641fb4,Indikator,Indikator,2026-11-04,2026-11-22,2026-11-25,L,3.7,3.7,reported,1537,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
 swp-41076c089a7a7f641fb4,Indikator,Indikator,2026-11-04,2026-11-22,2026-11-25,C,4.8,4.8,reported,1537,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
