@@ -46,16 +46,16 @@
       "http_headers": {
         "content-length": "273446",
         "content-type": "text/plain; charset=utf-8",
-        "date": "Tue, 08 Dec 2026 10:03:44 GMT",
-        "etag": "\"2b06ddf1bd324b1a6e7c73e5efd0bfb4f17bec94f38df3f7bce800dbc7b5b347\""
+        "date": "Tue, 08 Dec 2026 13:33:05 GMT",
+        "etag": "\"ca90729ccb3d319a3cc7eda43306cc5b86e2e626846b5195c41e626a61a6243a\""
       },
       "http_status": 200,
       "raw_filename": "swedishpolls_polls.csv",
       "retrieval_method": "direct_repository_http",
       "retrieval_url": "https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv",
-      "retrieved_at": "2026-12-08T10:03:44+00:00",
+      "retrieved_at": "2026-12-08T13:33:05+00:00",
       "semantic_validation": "PASS",
-      "sha256": "e72fd02fa1a7ef4fa0a7aa89d39b1af0355c653c1eadc2a5df41964d357b3eb5",
+      "sha256": "e78eb1bfdb28b1bd3d24b65dacdedc983cc3bee700bbf7498d202594c8e1d01a",
       "source_key": "swedishpolls",
       "source_page_url": "https://github.com/MansMeg/SwedishPolls/blob/master/Data/Polls.csv",
       "source_url": "https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv",
@@ -69,7 +69,7 @@
       "http_headers": {
         "content-length": "22726",
         "content-type": "text/plain; charset=utf-8",
-        "date": "Tue, 08 Dec 2026 10:03:45 GMT",
+        "date": "Tue, 08 Dec 2026 13:33:06 GMT",
         "etag": "\"8d575ef90c4f8cb29636a1541c97a85df5e5aa8d777ea99715aafdbcd5f725b2\""
       },
       "http_status": 200,

@@ -1215,7 +1215,7 @@
     },
     "polls": {
       "path": "swedishpolls_individual_polls.csv",
-      "sha256": "684a039a6ca6fc0d3f1a52a69a97e66a4f0966ea43f1d499a299058ae529a082"
+      "sha256": "89b5e0a19f5683e3dcf1c8da4c70e87ca4aacbc0f5b169ccccb2cc18c5ab73ae"
     }
   },
   "last_date": "2026-12-08",
