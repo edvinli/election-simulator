@@ -106,7 +106,7 @@ jobs:
   unit:
     name: Unit shard ${{ matrix.shard }} (${{ matrix.count }} modules)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     needs: plan
     if: needs.plan.outputs.empty == 'false'
     strategy:

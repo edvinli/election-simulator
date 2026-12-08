@@ -52,6 +52,7 @@ ALWAYS_RUN = (
     "test_evaluator_freeze_reconstructible",
     "test_production_freeze",
     "test_prospective_benchmark_2026_workflow",
+    "test_calibration_2030_t5_workflow",
     "test_publication_freeze",
     # Asserts the rendering workflow's trigger, its concurrency group and that
     # it renders an explicit generation. It reads workflow YAML and imports
