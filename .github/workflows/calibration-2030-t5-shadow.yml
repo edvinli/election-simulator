@@ -1,7 +1,7 @@
 # Calibration programme 2030, T5: the weekly prospective shadow capture.
 #
 # Governed by docs/calibration_2030_t5_shadow_preregistration.md (frozen) and
-# its T5 amendment 003 (operations), both on the shadow/2030 branch. A
+# its T5 amendments 003 and 004 (operations), on the shadow/2030 branch. A
 # scheduled workflow runs only from the default branch, so this file lives on
 # main while the runner code and the archive live on shadow/2030.
 #
@@ -14,10 +14,13 @@ name: Calibration 2030 T5 shadow capture
 
 on:
   schedule:
-    # 07:23 UTC daily: after the 04:00 always-publish run and its render, and
-    # outside the protected 18:30-22:00 UTC interval. Up to seven attempts per
-    # ISO week; a week that already has a capture is skipped.
-    - cron: "23 7 * * *"
+    # Twice daily at 00:23 and 12:23 UTC, both outside the protected
+    # 18:30-22:00 UTC interval and 12 hours apart so their bad-lag bands
+    # ([18h07m, 21h37m) and [6h07m, 9h37m)) are disjoint: under any constant
+    # GitHub Actions schedule lag, at least one tick lands outside 18:30-22:00
+    # UTC. A week that already has a capture skips the Capture step.
+    - cron: "23 0 * * *"
+    - cron: "23 12 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -44,6 +47,7 @@ jobs:
     timeout-minutes: 60
     env:
       SHADOW_BRANCH: shadow/2030
+      EVENT_NAME: ${{ github.event_name }}
       MODE: ${{ github.event_name == 'schedule' && 'capture' || inputs.mode }}
     steps:
       - uses: actions/checkout@v4
@@ -91,12 +95,23 @@ jobs:
             exit 0
           fi
           # Exit 3 is a refusal. "No certified production generation this week
-          # yet" is retried the next day; on Sunday, the week's last day, it fails.
+          # yet" is retried on the next scheduled run; on Sunday, the week's
+          # last day, it fails.
           if [ "$status" -eq 3 ] && grep -q "no certified 2030 production generation" "$RUNNER_TEMP/capture.err" \
              && [ "$(date -u +%u)" != "7" ]; then
             echo "committed=no" >> "$GITHUB_OUTPUT"
-            echo "::warning::No production anchor yet this week; retrying tomorrow."
-            echo "No production anchor yet for ${{ steps.week.outputs.week }}; retrying tomorrow." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::No production anchor yet this week; retrying on the next scheduled run."
+            echo "No production anchor yet for ${{ steps.week.outputs.week }}; retrying on the next scheduled run." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Scheduled runs delayed into the protected 18:30-22:00 UTC interval
+          # are also retried on Mon-Sat; Sunday and manual dispatches still fail.
+          if [ "$status" -eq 3 ] && [ "$EVENT_NAME" = "schedule" ] \
+             && grep -q "inside the protected interval" "$RUNNER_TEMP/capture.err" \
+             && [ "$(date -u +%u)" != "7" ]; then
+            echo "committed=no" >> "$GITHUB_OUTPUT"
+            echo "::warning::Scheduled run landed inside the protected interval 18:30-22:00 UTC; retrying on the next scheduled run."
+            echo "Scheduled run for ${{ steps.week.outputs.week }} landed inside 18:30-22:00 UTC; retrying on the next scheduled run." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           exit "$status"
