@@ -21,6 +21,13 @@
       "record": "003-operations-ci.json",
       "record_sha256": "42e72138bffb6681ba83181808039bd2ddaee403bc96718a09a3b88ff9cace3b",
       "text": "docs/calibration_2030_t5_amendment_003.md"
+    },
+    {
+      "amendment_id": "004-operations-schedule-resilience",
+      "amends": "docs/calibration_2030_t5_shadow_preregistration.md#7",
+      "record": "004-operations-schedule-resilience.json",
+      "record_sha256": "0c45af78561c328338acc96feff9cece04e63d695c26d36b61f49f538f174426",
+      "text": "docs/calibration_2030_t5_amendment_004.md"
     }
   ]
 }

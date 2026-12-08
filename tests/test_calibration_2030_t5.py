@@ -414,9 +414,16 @@ class GuardTest(unittest.TestCase):
     def test_frozen_t5_body_and_record(self):
         p = T.verify_t5(allow_dirty=True)
         self.assertEqual(p["t5_body_sha256"], T.T5_BODY_SHA256)
-        # T5 amendments 001 (Ul), 002 (U0) and 003 (operations) are in force from 2026-11-19 (none at freeze).
-        self.assertEqual([a["amendment_id"] for a in p["t5_amendments_in_force"]],
-                         ["001-ul-log-ratio-arm", "002-u0-shadow-arm", "003-operations-ci"])
+        # T5 amendments 001 (Ul), 002 (U0), 003 (operations) from 2026-11-19 and 004 (schedule resilience) from 2026-12-08.
+        self.assertEqual(
+            [a["amendment_id"] for a in p["t5_amendments_in_force"]],
+            [
+                "001-ul-log-ratio-arm",
+                "002-u0-shadow-arm",
+                "003-operations-ci",
+                "004-operations-schedule-resilience",
+            ],
+        )
 
 
 if __name__ == "__main__":
