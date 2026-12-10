@@ -1,0 +1,4 @@
+# Raw protocol downloads are a local cache; provenance lives in
+# data/processed/kf_votes/manifest.json.
+*
+!.gitignore

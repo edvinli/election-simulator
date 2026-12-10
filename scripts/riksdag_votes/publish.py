@@ -35,6 +35,10 @@ does not retry, so pushing while one of them is between its checkout and its
 push would make *it* fail. It exits 3 (deferred) if that does not happen
 before the deadline. No other workflow writes ``data/riksdag-votes``, so that
 push does not wait.
+
+The Göteborg kommunfullmäktige workflow (``scripts/kf_votes``) uses the same
+steps with its own two targets (``KF`` in ``scripts.kf_votes.publish``); each
+pipeline's commands accept only that pipeline's targets.
 """
 
 from __future__ import annotations
@@ -45,6 +49,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, time as clock_time, timezone
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Sequence
 
@@ -56,12 +61,32 @@ from .constants import (
     WEBSITE_DIR_RELATIVE,
 )
 
-# The only places the workflow may write: path -> branch.
-ALLOWED_TARGETS = {PROCESSED_DIR_RELATIVE: DATA_BRANCH, WEBSITE_DIR_RELATIVE: WEBSITE_BRANCH}
-ALLOWED_PATHS = tuple(ALLOWED_TARGETS)
+
+
+@dataclass(frozen=True)
+class Pipeline:
+    """Where one scheduled workflow may write."""
+
+    data_branch: str
+    # The only places the workflow may write: path -> branch.
+    targets: dict
+    # Committed with the outputs when they change, never on their own.
+    not_worth_a_commit_alone: tuple[str, ...] = ()
+
+    @property
+    def paths(self) -> tuple[str, ...]:
+        return tuple(self.targets)
+
+
+RIKSDAG = Pipeline(
+    data_branch=DATA_BRANCH,
+    targets={PROCESSED_DIR_RELATIVE: DATA_BRANCH, WEBSITE_DIR_RELATIVE: WEBSITE_BRANCH},
+    not_worth_a_commit_alone=(f"{PROCESSED_DIR_RELATIVE}/{MANIFEST_FILENAME}",),
+)
+ALLOWED_TARGETS = RIKSDAG.targets
+ALLOWED_PATHS = RIKSDAG.paths
 PROTECTED_BRANCHES = ("main",)
-# Committed with the outputs when they change, never on its own.
-NOT_WORTH_A_COMMIT_ALONE = (f"{PROCESSED_DIR_RELATIVE}/{MANIFEST_FILENAME}",)
+NOT_WORTH_A_COMMIT_ALONE = RIKSDAG.not_worth_a_commit_alone
 # Workflows whose commits land on website master (or simulator main).
 CONFLICTING_WORKFLOWS = (
     ".github/workflows/election-simulator-publication.yml",
@@ -107,30 +132,30 @@ def changed_paths(repo: Path) -> list[str]:
     return sorted(set(paths))
 
 
-def check_path(path: str) -> str:
+def check_path(path: str, pipeline: Pipeline = RIKSDAG) -> str:
     path = path.strip().rstrip("/")
-    if path not in ALLOWED_PATHS:
-        raise PublishError(f"{path!r} is not one of the allowed paths {ALLOWED_PATHS}")
+    if path not in pipeline.paths:
+        raise PublishError(f"{path!r} is not one of the allowed paths {pipeline.paths}")
     return path
 
 
-def check_target(path: str, branch: str) -> tuple[str, str]:
-    path = check_path(path)
-    if branch in PROTECTED_BRANCHES or ALLOWED_TARGETS[path] != branch:
-        raise PublishError(f"{path} may only be pushed to {ALLOWED_TARGETS[path]!r}, not {branch!r}")
+def check_target(path: str, branch: str, pipeline: Pipeline = RIKSDAG) -> tuple[str, str]:
+    path = check_path(path, pipeline)
+    if branch in PROTECTED_BRANCHES or pipeline.targets[path] != branch:
+        raise PublishError(f"{path} may only be pushed to {pipeline.targets[path]!r}, not {branch!r}")
     return path, branch
 
 
-def status(repo: Path, path: str) -> bool:
+def status(repo: Path, path: str, pipeline: Pipeline = RIKSDAG) -> bool:
     """Whether ``path`` changed in a way worth a commit; raises if anything
     outside ``path`` changed. A change to the source manifest alone (a
     re-zipped source with the same votes) is not worth one."""
-    path = check_path(path)
+    path = check_path(path, pipeline)
     changed = changed_paths(repo)
     outside = [p for p in changed if not _under(p, path)]
     if outside:
         raise PublishError(f"unexpected changes outside {path}: {outside[:10]}")
-    return any(p not in NOT_WORTH_A_COMMIT_ALONE for p in changed)
+    return any(p not in pipeline.not_worth_a_commit_alone for p in changed)
 
 
 def _remote_branch_exists(repo: Path, branch: str, remote: str) -> bool:
@@ -141,12 +166,19 @@ def _remote_branch_exists(repo: Path, branch: str, remote: str) -> bool:
 
 
 def prepare_data_branch(
-    repo: Path, worktree: Path, *, branch: str = DATA_BRANCH, remote: str = "origin"
+    repo: Path,
+    worktree: Path,
+    *,
+    branch: str | None = None,
+    remote: str = "origin",
+    pipeline: Pipeline = RIKSDAG,
 ) -> bool:
-    """Add a worktree of ``branch`` at ``worktree``; True if the branch already
-    existed on the remote, False if it was started at ``repo``'s HEAD."""
-    if branch in PROTECTED_BRANCHES or branch != DATA_BRANCH:
-        raise PublishError(f"refusing to prepare {branch!r}; only {DATA_BRANCH!r}")
+    """Add a worktree of ``branch`` (default: the pipeline's data branch) at
+    ``worktree``; True if the branch already existed on the remote, False if it
+    was started at ``repo``'s HEAD."""
+    branch = pipeline.data_branch if branch is None else branch
+    if branch in PROTECTED_BRANCHES or branch != pipeline.data_branch:
+        raise PublishError(f"refusing to prepare {branch!r}; only {pipeline.data_branch!r}")
     if _remote_branch_exists(repo, branch, remote):
         shallow = _git(repo, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
         tracking = f"refs/remotes/{remote}/{branch}"
@@ -165,11 +197,12 @@ def commit_and_push(
     branch: str,
     push: bool = True,
     remote: str = "origin",
+    pipeline: Pipeline = RIKSDAG,
 ) -> str | None:
     """Commit exactly ``path`` and push it to ``branch`` (its one allowed
     target); returns the pushed commit, or None if nothing changed."""
-    path, branch = check_target(path, branch)
-    if not status(repo, path):
+    path, branch = check_target(path, branch, pipeline)
+    if not status(repo, path, pipeline):
         return None
     _git(repo, "add", "--", path)
     staged = [p for p in _git(repo, "diff", "--cached", "--name-only", "-z").stdout.split("\0") if p]
@@ -250,7 +283,7 @@ def wait_until_quiet(
         sleep(interval)
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def main(argv: Sequence[str] | None = None, pipeline: Pipeline = RIKSDAG) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     prepare_parser = commands.add_parser("prepare")
@@ -272,11 +305,11 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         if args.command == "prepare":
-            existed = prepare_data_branch(args.repo, args.worktree)
+            existed = prepare_data_branch(args.repo, args.worktree, pipeline=pipeline)
             print(f"data_branch_existed={'yes' if existed else 'no'}")
             return 0
         if args.command == "status":
-            print(f"changed={'yes' if status(args.repo, args.path) else 'no'}")
+            print(f"changed={'yes' if status(args.repo, args.path, pipeline) else 'no'}")
             return 0
         if args.command == "wait":
             quiet = wait_until_quiet(
@@ -286,7 +319,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             print(f"quiet={'yes' if quiet else 'no'}")
             return 0 if quiet else EXIT_DEFERRED
-        commit = commit_and_push(args.repo, args.path, args.message, branch=args.branch)
+        commit = commit_and_push(args.repo, args.path, args.message, branch=args.branch, pipeline=pipeline)
         print(f"commit={commit or ''}")
         return 0
     except PublishError as error:
