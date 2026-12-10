@@ -122,6 +122,21 @@ class SummaryTests(unittest.TestCase):
         self.assertLess(abs(absentee["x"] - section["party_coordinates"]["M"][0]), 0.05)
         self.assertIn("unplaced_reason", self.members["SUB001"]["map"])  # 30 votes < 50
 
+    def test_map_with_few_votes(self) -> None:
+        # A new term: the map is drawn from its first contested votes, and a
+        # member needs half of the map votes, not 50.
+        summary = build_summary(synthetic_votes(n_votes=6), scope=SCOPE, provenance=PROVENANCE)
+        section = summary["map"]
+        self.assertTrue(section["available"])
+        self.assertLess(section["n_votes"]["map"], 20)
+        self.assertEqual(section["min_mp_map_votes"], -(-section["n_votes"]["map"] // 2))
+        placed = [m for m in summary["members"] if m["map"] and "x" in m["map"]]
+        self.assertGreater(len(placed), 300)
+
+    def test_map_unavailable_below_one_vote_per_axis(self) -> None:
+        section = build_summary(synthetic_votes(n_votes=1), scope=SCOPE, provenance=PROVENANCE)["map"]
+        self.assertFalse(section["available"])
+
     def test_deterministic_and_order_independent(self) -> None:
         again = build_summary(list(reversed(synthetic_votes())), scope=SCOPE, provenance=PROVENANCE)
         self.assertEqual(dumps(self.summary), dumps(again))

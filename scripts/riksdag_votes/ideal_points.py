@@ -28,6 +28,8 @@ left/right.
 
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass
 from typing import Sequence
 
@@ -156,6 +158,12 @@ def fit_party_map(
     total = float(np.sum(s**2))
     ratio = (s**2) / total if total > 0 else np.zeros_like(s)
     return PartyMap(tuple(parties), mu, loadings, scores, s, ratio)
+
+
+def member_min_map_votes(n_map_votes: int, *, cap: int = MIN_MP_MAP_VOTES, dimensions: int = MAP_DIMENSIONS) -> int:
+    """Cast map votes a member needs: ``cap``, or while the period has fewer
+    than ``2 * cap`` map votes, half of them rounded up (at least ``dimensions``)."""
+    return min(cap, max(dimensions, math.ceil(n_map_votes / 2)))
 
 
 def project_member(

@@ -149,7 +149,9 @@ replace, so each vote's bench mapping shows who actually sat there.
    * Members: with O the map votes the member cast,
      `s = argmin Σ_{i∈O} (v_i − μ_i − W_i·s)² = (W_Oᵀ W_O)⁻¹ W_Oᵀ (v_O − μ_O)`.
      At least 50 cast map votes (`MIN_MP_MAP_VOTES`) are required, otherwise
-     the member is unplaced with a reason. A member who always votes the party
+     the member is unplaced with a reason. While a period has fewer than 100
+     map votes, half of its map votes (rounded up, at least 2) is enough
+     (`member_min_map_votes`); the value used is `map.min_mp_map_votes`. A member who always votes the party
      line lands on the party's point regardless of absences (tested).
    * Reported coordinates are divided by √(number of map votes) so that
      periods of different length are comparable.
@@ -173,8 +175,11 @@ replace, so each vote's bench mapping shows who actually sat there.
      party-line patterns with the largest |loading|, with vote counts and up
      to three `example_votes` with their titles — with eight parties many
      votes share one pattern and therefore one loading).
-   * The map needs at least 20 map votes (`MIN_MAP_VOTES_FOR_FIT`);
-     otherwise `available: false`.
+   * The map is fitted from 2 map votes (`MIN_MAP_VOTES_FOR_FIT`, one per
+     axis; it was 20 until 2026-12-10), so a new term has a map from its
+     first contested votes. Early maps rest on few votes and move as votes
+     accrue. With fewer map votes, or fewer than three parties,
+     `available: false`.
 4. **Independents and feltryckningar.** Members with parti `-` (politiska
    vildar) have no party line and are outside the party matrix, but keep
    per-member statistics and a map position. A vote against the party line is
