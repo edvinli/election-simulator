@@ -1,0 +1,336 @@
+{
+ "portal": "https://goteborg.se/wps/portal/start/kommun-och-politik/handlingar-och-protokoll/namndhandlingar/valj-namnd-och-ar/",
+ "protocols": {
+  "2023-01-26": {
+   "bytes": 674145,
+   "filename": "KF_protokoll_20230126.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:09Z",
+   "sha256": "b870994d9667efa24c2c3efed8d50351ac1498add2e06fbd4e883d3fdae910b8",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/EF3A557863D2EF83C1258952002FB28E/$File/KF_protokoll_20230126.pdf"
+  },
+  "2023-02-23": {
+   "bytes": 746961,
+   "filename": "KF_protokoll_20230223.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:10Z",
+   "sha256": "265c24cd11b0d6ceba413f275bad9bd037314e99f5c5dfa3b1ef38094e1a789e",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/3FE14C1F19F8330AC125896B002C9C51/$File/KF_protokoll_20230223.pdf"
+  },
+  "2023-03-23": {
+   "bytes": 811366,
+   "filename": "KF_protokoll_20230323.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:12Z",
+   "sha256": "a39594289903f9a262224ca42cbf3c0a01818d34949643434d14147baf71ade1",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/E63289E1938804D3C1258989002A8141/$File/KF_protokoll_20230323.pdf"
+  },
+  "2023-04-27": {
+   "bytes": 890879,
+   "filename": "KF_protokoll_20230427.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:13Z",
+   "sha256": "5ec8385574f33176e6cc1b449c317f6a0914b5bb417cba22dfb61b54164b0700",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/C633887FAF4DBDB7C12589AC00483E56/$File/KF_protokoll_20230427.pdf"
+  },
+  "2023-05-25": {
+   "bytes": 1129378,
+   "filename": "KF_protokoll_20230525.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:14Z",
+   "sha256": "fe748e7c0caf2b9a34df44f2078334ddbf4dc9d22de5f2855ee06b683b530a23",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/D1BED3E3FB9867EDC12589C80045DC5E/$File/KF_protokoll_20230525.pdf"
+  },
+  "2023-06-08": {
+   "bytes": 1157481,
+   "filename": "KF_Protokoll_20230608.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:15Z",
+   "sha256": "70e839588948dfb888ec8ffb88df88cb26188abe666046c96247f9f28e2470f8",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/71F40E4B5982F0B8C12589D30047E5D7/$File/KF_Protokoll_20230608.pdf"
+  },
+  "2023-06-19": {
+   "bytes": 639953,
+   "filename": "KF_protokoll_20230619.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:16Z",
+   "sha256": "3341734e9a807e4b583dd5c229880fe8b39c99872e90367c722d09b2d9c5559e",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/DD5E6D5CC7F42EE0C12589DB004E4097/$File/KF_protokoll_20230619.pdf"
+  },
+  "2023-09-07": {
+   "bytes": 665366,
+   "filename": "KF_protokoll_20230907.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:18Z",
+   "sha256": "b4940a41482ad322c8aa483d77a50a327fe09346cfb491c630a1f9465d0b9005",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/F9DFE913218FF78EC1258A3200214F50/$File/KF_protokoll_20230907.pdf"
+  },
+  "2023-10-12": {
+   "bytes": 716058,
+   "filename": "KF_protokoll_20231012.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:19Z",
+   "sha256": "cdfd097c38a4c16af63c891ffdacda4ccdf3a4e955dee056ba72bf3fb9182925",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/4A23BD40288841B2C1258A5400423FF2/$File/KF_protokoll_20231012.pdf"
+  },
+  "2023-11-09": {
+   "bytes": 317912,
+   "filename": "KF_protokoll_20231109.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:20Z",
+   "sha256": "c37b805c3d858f9c1999bed8d6bcafd42ae3bd364c1bdfe0646cf8eca830908c",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/41106F0D4A7909F7C1258A6A00284077/$File/KF_protokoll_20231109.pdf"
+  },
+  "2023-11-23": {
+   "bytes": 676638,
+   "filename": "KF_protokoll_20231123.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:21Z",
+   "sha256": "26e9baf5e5789ae3c067e665d3eb7823d31fdaf06d687d0bfcaa7306516a97c9",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/7B82D5F4801612A2C1258A7E0048164E/$File/KF_protokoll_20231123.pdf"
+  },
+  "2023-12-07": {
+   "bytes": 734504,
+   "filename": "KF_protokoll_20231207.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:22Z",
+   "sha256": "6f9e3173ae9b889c35d2248e9dac384c6c63e3b45995c608049048202d6bf4b7",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/F0E9B2C2E11DEBD9C1258A86004F5570/$File/KF_protokoll_20231207.pdf"
+  },
+  "2024-02-01": {
+   "bytes": 947728,
+   "filename": "KF_protokoll_20240201.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:23Z",
+   "sha256": "dd0821c47c2eb23961421d5bde84c6e846e08e97329c2067a47ecdfc639951be",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/2F77DC300D9A557EC1258ABD0055B1D1/$File/KF_protokoll_20240201.pdf"
+  },
+  "2024-02-29": {
+   "bytes": 1342096,
+   "filename": "KF_protokoll_20240229.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:25Z",
+   "sha256": "ef4b27eea818fa09fe4196a59a04bb1d0e57ced36a21d4393bb60ec7c4f51637",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/E01D2C167B898003C1258ADE005366DA/$File/KF_protokoll_20240229.pdf"
+  },
+  "2024-03-21": {
+   "bytes": 630626,
+   "filename": "KF_protokoll_20240321.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:26Z",
+   "sha256": "9b1b6cff96517a6c1f08b88be498b05d717899a2c97dc77e18df1d8b3b8889c8",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/AC215141C27B976FC1258AF50046C89B/$File/KF_protokoll_20240321.pdf"
+  },
+  "2024-04-25": {
+   "bytes": 648241,
+   "filename": "KF_protokoll_20240425.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:27Z",
+   "sha256": "af8db301ce63a862453fcff39e91c79e43d7dd8a01cdda9ae81df15936c6b645",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/B04418D17A782AA3C1258B16003D8D8F/$File/KF_protokoll_20240425.pdf"
+  },
+  "2024-05-23": {
+   "bytes": 1344756,
+   "filename": "KF_protokoll_20240523.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:28Z",
+   "sha256": "f9cb197ce1ee5e0875f710f112da1e05e34b6769115faa7033d8ab658e427f00",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/17EB7A9CA59AC74DC1258B33004BECC9/$File/KF_protokoll_20240523.pdf"
+  },
+  "2024-06-19": {
+   "bytes": 864316,
+   "filename": "KF_protokoll_20240619.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:30Z",
+   "sha256": "b2f9623a8d7b9f2ecbba33d02ea26b630af87de23abbf66291f1340db5ff2a1d",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/5C33F379F81A0FD3C1258B48003252D2/$File/KF_protokoll_20240619.pdf"
+  },
+  "2024-08-22": {
+   "bytes": 1012329,
+   "filename": "KF_protokoll_20240822.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:31Z",
+   "sha256": "e07b6b6fac0becf2d3475e70705dec662ac71a3b32473d17c473463af4cec008",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/7993988C6F18E031C1258B8F00483171/$File/KF_protokoll_20240822.pdf"
+  },
+  "2024-09-12": {
+   "bytes": 903081,
+   "filename": "KF_protokoll_20240912.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:32Z",
+   "sha256": "60ceeeb3cfca71fff1d0c6c1aa2bde06f7072af9fd5e794a6716fd3c61860056",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/535357E9D3AB0359C1258BA3003D5CE9/$File/KF_protokoll_20240912.pdf"
+  },
+  "2024-10-10": {
+   "bytes": 1127400,
+   "filename": "KF_protokoll_20241010.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:33Z",
+   "sha256": "202017688a56ab59ad09ce0dd8e3ae2fd7b2f14c6ec396b17205034852ec2864",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/FC9CBCBE7A1D5AF4C1258BC0004C9868/$File/KF_protokoll_20241010.pdf"
+  },
+  "2024-11-07": {
+   "bytes": 393614,
+   "filename": "KF_protokoll_20241107.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:34Z",
+   "sha256": "82e11dbb1f837f31caffa0c5f2c9e547eb94562e1755e3475a2606ca4f5664e0",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/612055DBB49BF306C1258BD5004B3DD6/$File/KF_protokoll_20241107.pdf"
+  },
+  "2024-11-21": {
+   "bytes": 797975,
+   "filename": "KF_protokoll_20241121.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:36Z",
+   "sha256": "a018359fe83cbe7b257e27b13bdc0a4071fa03c4e1745825fe2bd4e42f90ab3c",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/E2AC84BBCD38C2BBC1258BE9003E3A8D/$File/KF_protokoll_20241121.pdf"
+  },
+  "2024-12-12": {
+   "bytes": 1221098,
+   "filename": "KF_protokoll_20241212.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:37Z",
+   "sha256": "2e65d715838ae37c364e140c9a4bda8335dce7f6a1275217b573aec60f67796d",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/4FA1E876EFA08403C1258BF7004455B2/$File/KF_protokoll_20241212.pdf"
+  },
+  "2025-01-30": {
+   "bytes": 899901,
+   "filename": "KF_protokoll_20250130.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:38Z",
+   "sha256": "45ed144674d8b7cd1fdcb0b43a98a9b443d10956f4052be8c01be175ee08b726",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/B0F61B7FBF04150CC1258C2A004072E1/$File/KF_protokoll_20250130.pdf"
+  },
+  "2025-02-27": {
+   "bytes": 497418,
+   "filename": "KF_protokoll_20250227.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:39Z",
+   "sha256": "88ebae36f334983a8e8250eb20f59312c553e4e6c385a4fc7ce35a633ad7d748",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/F45F97E98C779248C1258C4C004B688D/$File/KF_protokoll_20250227.pdf"
+  },
+  "2025-03-27": {
+   "bytes": 853344,
+   "filename": "KF_protokoll_20250327.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:40Z",
+   "sha256": "969856108775522fa9b09355cfcc352676fafd222a00e60e11d8e15b94901340",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/052854C628E6A3B0C1258C66004891B9/$File/KF_protokoll_20250327.pdf"
+  },
+  "2025-04-24": {
+   "bytes": 713905,
+   "filename": "KF_protokoll_20250424.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:42Z",
+   "sha256": "c885b8f353adba26ef20ee9ab53ade38f21ff276ace8bcda24baa88a0d29b179",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/8F69282DC30259B4C1258C83004A158D/$File/KF_protokoll_20250424.pdf"
+  },
+  "2025-05-22": {
+   "bytes": 1229585,
+   "filename": "KF_protokoll_20250522.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:43Z",
+   "sha256": "8de5894f91652c6e7777aa70bc0e90404ef039f2eba0c6b1bfc359d848ef5117",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/3D330A6034CE29DFC1258C9F002EFCA4/$File/KF_protokoll_20250522.pdf"
+  },
+  "2025-06-12": {
+   "bytes": 868749,
+   "filename": "KF_protokoll_20250612.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:44Z",
+   "sha256": "aad69bcaa620987a52837fba9f4c1f649e0becda547a7ee61ff7034e3f08c3c9",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/714B84FA35C70DA2C1258CB50049D294/$File/KF_protokoll_20250612.pdf"
+  },
+  "2025-06-18": {
+   "bytes": 1275510,
+   "filename": "KF_protokoll_20250618.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:45Z",
+   "sha256": "2e4dd977fac35aa0431c11b12ce87abc8779d6edda41d6496a22b1598a516f42",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/468FE9A602AE6559C1258CB500475EF8/$File/KF_protokoll_20250618.pdf"
+  },
+  "2025-09-11": {
+   "bytes": 919108,
+   "filename": "KF_protokoll_20250911.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:47Z",
+   "sha256": "8747e36ede867d6c30983f16838166c0592f18f946cd5e0ebbdb90403d8b3202",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/404B532AB44EB109C1258D100048CCEC/$File/KF_protokoll_20250911.pdf"
+  },
+  "2025-10-16": {
+   "bytes": 844146,
+   "filename": "KF_protokoll_20251016.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:48Z",
+   "sha256": "2a7dd844a5f2af9b76091d049146ec5cab2af0289db8ce9f8b211cfe890b3cf6",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/E6830758F6E07B73C1258D31003D4E5F/$File/KF_protokoll_20251016.pdf"
+  },
+  "2025-11-06": {
+   "bytes": 370579,
+   "filename": "KF_protokoll_20251106.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:49Z",
+   "sha256": "e46778d031537e6878a0355863a7a86eae622362837b2a93446c87e7680d0991",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/D4E06B6E25BA5776C1258D420033CB0B/$File/KF_protokoll_20251106.pdf"
+  },
+  "2025-11-27": {
+   "bytes": 975993,
+   "filename": "KF_protokoll_20251127.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:50Z",
+   "sha256": "612815c6606073cea46fd814c7c162a7d9bdf6a844953396c41b2a7a5d67b487",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/8C13522357DFF44AC1258D5D0040EB18/$File/KF_protokoll_20251127.pdf"
+  },
+  "2025-12-11": {
+   "bytes": 938409,
+   "filename": "KF_protokoll_20251211.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:51Z",
+   "sha256": "2f82fdc2df105cb7b2b25a7b21283568619304cae7351c97af4481c616867a95",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/77D4884773438AEEC1258D62002F39F9/$File/KF_protokoll_20251211.pdf"
+  },
+  "2026-01-29": {
+   "bytes": 718130,
+   "filename": "KF_protokoll_20260129.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:52Z",
+   "sha256": "7218ff7fda4543353c0c06b2a4b7faf55ea3325bf4a65a488eec7815b489259e",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/5FCFC66FFC6A1A1DC1258D9C004B5C06/$File/KF_protokoll_20260129.pdf"
+  },
+  "2026-02-26": {
+   "bytes": 746470,
+   "filename": "KF_protokoll_20260226.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:54Z",
+   "sha256": "92c1f5dbd99fdcd46192623c1291d59cf930538b5fff15b6d4159dc5360dacf2",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/3D82E3BC32414603C1258DB80037BFBF/$File/KF_protokoll_20260226.pdf"
+  },
+  "2026-03-26": {
+   "bytes": 664638,
+   "filename": "KF_protokoll_20260326.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:55Z",
+   "sha256": "300247f01a655f50753deec125646f5c24fc92d9388bf7958f600d65e3a9a673",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/8FCA58F87D230C9EC1258DD400458216/$File/KF_protokoll_20260326.pdf"
+  },
+  "2026-04-23": {
+   "bytes": 910360,
+   "filename": "KF_protokoll_20260423.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:56Z",
+   "sha256": "f8a1c933820901746370defd5c4d6ef1944bb85ceba1d10b324078c528f08f4d",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/7F877E4D8E7D38B2C1258DF0002C1B2F/$File/KF_protokoll_20260423.pdf"
+  },
+  "2026-05-28": {
+   "bytes": 992566,
+   "filename": "KF_protokoll_20260528.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:57Z",
+   "sha256": "56bcc0099d16f9e99089bf3d4ca0462245b690f47309d0e2ac8e9ff9e627efe0",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/3DB95A033D8D43CEC1258E13004AF221/$File/KF_protokoll_20260528.pdf"
+  },
+  "2026-06-11": {
+   "bytes": 750670,
+   "filename": "KF_protokoll_20260611.pdf",
+   "retrieved_at_utc": "2026-12-10T20:40:58Z",
+   "sha256": "337d6de378010fe9d6c75a090491d75131164b4875dfcf60e684504ff6cee21f",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/B84BEA6270E2AA2CC1258E1F0045F1BE/$File/KF_protokoll_20260611.pdf"
+  },
+  "2026-09-03": {
+   "bytes": 1031908,
+   "filename": "KF_protokoll_20260903.signerad.pub.pdf",
+   "retrieved_at_utc": "2026-12-10T20:41:00Z",
+   "sha256": "e10b6fab3e275273098a7e1ae99adece187a2f1a1751fbfe82256e9bbfdde19d",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/962C443916295D31C1258E7600253272/$File/KF_protokoll_20260903.signerad.pub.pdf"
+  },
+  "2026-10-08": {
+   "bytes": 889989,
+   "filename": "KF_protokoll_20261008.signerad.pub.pdf",
+   "retrieved_at_utc": "2026-12-10T20:41:01Z",
+   "sha256": "d029ba1e5494e44474cc3dc6af0268dec9c08f2cc70f68dc8f54d3e70f111edd",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/7AF0B520B8BEE862C1258E990022C526/$File/KF_protokoll_20261008.signerad.pub.pdf"
+  },
+  "2026-10-29": {
+   "bytes": 2740277,
+   "filename": "KF_protokoll_20261029.signerad.pub.pdf",
+   "retrieved_at_utc": "2026-12-10T20:41:02Z",
+   "sha256": "9afb72accfd33e074d5ceda1da4fd3a17fde856e9befc91231a3d56f7bfbda64",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/E886C7B6CB5DA464C1258EAD004A9542/$File/KF_protokoll_20261029.signerad.pub.pdf"
+  },
+  "2026-11-12": {
+   "bytes": 920431,
+   "filename": "KF_protokoll_261112_signerad.pub.pdf",
+   "retrieved_at_utc": "2026-12-10T20:41:04Z",
+   "sha256": "cbd6a43d3e7de1603a325a2689945ab5c9b901abcc7c1f789d455e6ccf4e413f",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/75AFCEB7D402CB87C1258EBB0054C9B2/$File/KF_protokoll_261112_signerad.pub.pdf"
+  },
+  "2026-11-26": {
+   "bytes": 2458934,
+   "filename": "KF_protokoll_20261126_.signerad.pub.pdf",
+   "retrieved_at_utc": "2026-12-10T20:41:05Z",
+   "sha256": "5ea87daed7bf74f48841c5a31e6fd9bd0d249452347e724d1971cd4c0c09d2b8",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/89B96AC7AA9D8BC2C1258EC90044EDE6/$File/KF_protokoll_20261126_.signerad.pub.pdf"
+  }
+ },
+ "role": "kf_votes_source_manifest",
+ "schema_version": "1.0"
+}
