@@ -87,11 +87,14 @@ MIN_AGREEMENT_CELL_N = 10
 # NOMINATE convention: drop votes whose minority side is below 2.5 % of the
 # Ja+Nej ballots cast.
 NEAR_UNANIMOUS_MINORITY_SHARE = 0.025
-# A member is placed only with at least this many cast (Ja/Nej/Avstår) map votes.
-MIN_MP_MAP_VOTES = 50
-# The party geometry is fitted only when at least this many map votes remain.
-MIN_MAP_VOTES_FOR_FIT = 20
 MAP_DIMENSIONS = 2
+# A member is placed only with at least this many cast (Ja/Nej/Avstår) map
+# votes; while a period has fewer than twice as many map votes, half of them
+# (rounded up, at least MAP_DIMENSIONS) is enough (see member_min_map_votes).
+MIN_MP_MAP_VOTES = 50
+# The party geometry is fitted as soon as it is defined: one map vote per axis.
+# Early in a term the map rests on few votes and moves as votes accrue.
+MIN_MAP_VOTES_FOR_FIT = MAP_DIMENSIONS
 TOP_LOADING_VOTES = 10
 # Sign convention for a TERM map: axis k is oriented so that ANCHOR[k] has a
 # positive score. An anchor counts only if its |score| is at least

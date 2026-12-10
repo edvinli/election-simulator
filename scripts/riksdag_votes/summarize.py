@@ -48,7 +48,14 @@ from .constants import (
     TOP_LOADING_VOTES,
 )
 from .blocs import BLOCS_RULE, CROSS_BLOC_RULE, GOV_SPLIT_RULE, vote_flags
-from .ideal_points import align_to_reference, fit_party_map, is_near_unanimous, orient_by_anchors, project_member
+from .ideal_points import (
+    align_to_reference,
+    fit_party_map,
+    is_near_unanimous,
+    member_min_map_votes,
+    orient_by_anchors,
+    project_member,
+)
 from .ingest import SessionData, Vote
 from .party_lines import PartyLine, against_line, order_parties, party_lines_for_vote
 
@@ -69,6 +76,10 @@ RULES = {
     "near_unanimous_minority_share": NEAR_UNANIMOUS_MINORITY_SHARE,
     "min_map_votes_for_fit": MIN_MAP_VOTES_FOR_FIT,
     "min_mp_map_votes": MIN_MP_MAP_VOTES,
+    "min_mp_map_votes_small_n": (
+        "while a period has fewer than 2 x min_mp_map_votes map votes, a member needs half of them "
+        "(rounded up, at least the number of map axes); the value used is map.min_mp_map_votes"
+    ),
     "map_axis_anchors": list(MAP_AXIS_ANCHORS),
     "map_anchor_min_share": MAP_ANCHOR_MIN_SHARE,
     "map_alignment_min_cosine": MAP_ALIGNMENT_MIN_COSINE,
@@ -324,9 +335,12 @@ def _map_section(
             if ballot.rost != FRANVARANDE:
                 codes[position] = ROST_NUMERIC[ballot.rost]
     scale = 1.0 / math.sqrt(len(candidates))
+    min_member_votes = member_min_map_votes(len(candidates))
     members = {}
     for person_id in sorted(member_codes):
-        point, n_cast, reason = project_member(member_codes[person_id], fitted.mu, fitted.loadings)
+        point, n_cast, reason = project_member(
+            member_codes[person_id], fitted.mu, fitted.loadings, min_votes=min_member_votes
+        )
         entry = {"n_cast_map_votes": n_cast}
         if point is None:
             entry["unplaced_reason"] = reason
@@ -382,7 +396,8 @@ def _map_section(
         "orientation_axes": orientation_axes,
         "top_loading_votes": top_votes,
         "top_loading_patterns": top_patterns,
-        "member_rule": f"least squares on the member's own cast map votes; at least {MIN_MP_MAP_VOTES} required",
+        "member_rule": f"least squares on the member's own cast map votes; at least {min_member_votes} required",
+        "min_mp_map_votes": min_member_votes,
     }
     return section, members
 

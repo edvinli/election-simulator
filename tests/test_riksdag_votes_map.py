@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from scripts.riksdag_votes.constants import MIN_MP_MAP_VOTES
-from scripts.riksdag_votes.ideal_points import fit_party_map, is_near_unanimous, project_member
+from scripts.riksdag_votes.ideal_points import fit_party_map, is_near_unanimous, member_min_map_votes, project_member
 
 PARTIES = ("M", "L", "C", "KD", "S", "V", "MP", "SD")
 
@@ -105,6 +105,14 @@ class PartyMapTests(unittest.TestCase):
         self.assertIsNone(point)
         self.assertEqual(n_cast, MIN_MP_MAP_VOTES - 1)
         self.assertIn(str(MIN_MP_MAP_VOTES), reason)
+
+
+class MemberThresholdTests(unittest.TestCase):
+    def test_member_min_map_votes(self) -> None:
+        self.assertEqual(member_min_map_votes(1000), MIN_MP_MAP_VOTES)
+        self.assertEqual(member_min_map_votes(2 * MIN_MP_MAP_VOTES), MIN_MP_MAP_VOTES)
+        self.assertEqual(member_min_map_votes(15), 8)
+        self.assertEqual(member_min_map_votes(2), 2)
 
 
 if __name__ == "__main__":
