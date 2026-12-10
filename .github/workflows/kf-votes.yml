@@ -1,0 +1,249 @@
+# Göteborg kommunfullmäktige roll-call votes: daily data update and website copy.
+#
+# Builds the kf_votes outputs (scripts/kf_votes/, docs/kf_votes.md) with the
+# code on simulator main, records them on the append-only branch data/kf-votes
+# of this repository, and copies the website layout to edvinli/edvinli.github.io
+# (master) under files/goteborg-kf/. It is independent of the election
+# forecast: it never runs the simulator, certification, publication, rendering
+# or the benchmark, and it never takes their concurrency groups.
+#
+# This workflow NEVER commits or pushes to simulator main. Main holds the
+# kf_votes outputs only as updated through normal pull requests.
+#
+# Where the previous outputs come from: data/kf-votes if that branch exists;
+# otherwise (first run) the branch is started at the main commit this run
+# checked out, so it begins with main's outputs and only ever gets data commits
+# on top. The branch is checked out as a git worktree next to the simulator
+# checkout and the build writes into it (--output-dir); the main checkout stays
+# clean, which is checked. Its manifest.json lists every protocol already
+# read; the update looks only for this year's new protocols (last year's too in
+# January) and every session and term is rebuilt from the cached protocols.
+# Protocols missing from the raw cache are downloaded again and must match the
+# manifest's SHA-256 or be recorded as replaced.
+#
+# Triggers this workflow's pushes cause, checked against the other workflows:
+#   * The push to data/kf-votes is made with GITHUB_TOKEN. A GITHUB_TOKEN
+#     push starts no workflow (only workflow_dispatch and repository_dispatch
+#     are exempt), and no workflow here triggers on that branch anyway (Full
+#     CI, full.yml, triggers on push to main only).
+#   * The website push is made with WEBSITE_REPO_TOKEN, as the render
+#     workflow's is, and does start the website's own push workflows (its
+#     Full CI on master and the GitHub Pages build). That is intended: Pages
+#     must rebuild to serve the files.
+#
+# Collisions: as the riksdag workflow (riksdag-votes.yml, "Collisions"). It runs
+# at 06:11 UTC -- after the 04:00 always-publish run, before the riksdag run at
+# 06:41 and the hourly poll checks from 07:00, outside 18:30-22:00 UTC -- and
+# before the website push waits until no publication, rendering or benchmark
+# run is queued or in progress, never pushing inside 18:30-22:00 UTC, deferring
+# to the next run after 60 minutes. The riksdag workflow's website push touches
+# only files/goteborg-kf and both retry a rejected push once after
+# `git pull --rebase`, so the two cannot break each other. Both pushes stage
+# one explicit path (data/processed/kf_votes, files/goteborg-kf), never force;
+# the git steps are scripts/kf_votes/publish.py (scripts/riksdag_votes/publish.py
+# with this pipeline's targets), which refuses any other (path, branch) and any
+# push to main.
+name: Göteborg KF votes update
+
+on:
+  schedule:
+    # 06:11 UTC daily; see "Collisions" above.
+    - cron: "11 6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and report the diff without committing or pushing anything"
+        required: false
+        default: true
+        type: boolean
+      crawl_all:
+        description: "Look for protocols of every meeting since 2023, not only this year's"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: kf-votes
+  cancel-in-progress: false
+
+permissions:
+  # contents: write for the data/kf-votes branch; main is never written.
+  contents: write
+  issues: write
+  actions: read
+
+jobs:
+  update:
+    name: Build and publish Göteborg KF votes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+      CRAWL: ${{ github.event_name == 'workflow_dispatch' && inputs.crawl_all && '--crawl-all' || '--update' }}
+      SITE_DIR: ${{ github.workspace }}/kf-site
+      DATA_DIR: ${{ github.workspace }}/data-branch
+    steps:
+      - name: Check out simulator
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: simulator
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: simulator/uv.lock
+      - name: Set up Python
+        run: uv python install 3.12
+      - name: Install the locked dependency set
+        working-directory: simulator
+        run: uv sync --frozen --python 3.12
+
+      - name: Install pdftotext (poppler-utils)
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends poppler-utils
+
+      - name: Plan the run
+        id: plan
+        working-directory: simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          echo "Crawl: $CRAWL; dry run: $DRY_RUN" >> "$GITHUB_STEP_SUMMARY"
+
+      # Downloaded protocols (git-ignored) carry over between runs; a protocol
+      # missing from the cache is downloaded again and checked against the
+      # manifest. The key changes daily so a grown cache is saved.
+      - name: Restore the protocol cache
+        uses: actions/cache@v4
+        with:
+          path: simulator/data/raw/kf_votes
+          key: kf-votes-raw-${{ steps.plan.outputs.date }}
+          restore-keys: |
+            kf-votes-raw-
+
+      - name: Test the kf_votes pipeline
+        working-directory: simulator
+        run: |
+          uv run python -m unittest \
+            tests.test_kf_votes_parse \
+            tests.test_kf_votes_build \
+            tests.test_kf_votes_fetch \
+            tests.test_kf_votes_workflow \
+            tests.test_riksdag_votes_publish
+
+      - name: Check out the data branch (started from main on first run)
+        id: data_branch
+        working-directory: simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run python -m scripts.kf_votes.publish prepare --repo . --worktree "$DATA_DIR" >> "$GITHUB_OUTPUT"
+          echo "data/kf-votes at $(git -C "$DATA_DIR" rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build
+        working-directory: simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run python -m scripts.kf_votes.build "$CRAWL" \
+            --output-dir "$DATA_DIR/data/processed/kf_votes" --site-dir "$SITE_DIR"
+
+      - name: Report the data-branch diff
+        id: data_diff
+        working-directory: simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The main checkout must be untouched: nothing is ever written there.
+          test -z "$(git status --porcelain --untracked-files=all)"
+          uv run python -m scripts.kf_votes.publish status --repo "$DATA_DIR" --path data/processed/kf_votes >> "$GITHUB_OUTPUT"
+          {
+            echo '### data/kf-votes: data/processed/kf_votes'
+            echo '```'
+            git -C "$DATA_DIR" diff --stat -- data/processed/kf_votes
+            git -C "$DATA_DIR" status --short --untracked-files=all -- data/processed/kf_votes
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          repository: edvinli/edvinli.github.io
+          ref: master
+          path: website
+          token: ${{ secrets.WEBSITE_REPO_TOKEN }}
+
+      - name: Copy the site layout and report the website diff
+        id: website_diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C website config user.name "github-actions[bot]"
+          git -C website config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p website/files/goteborg-kf
+          cp -R "$SITE_DIR/." website/files/goteborg-kf/
+          (cd simulator && uv run python -m scripts.kf_votes.publish status --repo ../website --path files/goteborg-kf) >> "$GITHUB_OUTPUT"
+          {
+            echo '### website files/goteborg-kf'
+            echo '```'
+            git -C website diff --stat -- files/goteborg-kf
+            git -C website status --short --untracked-files=all -- files/goteborg-kf
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push the data branch (never main, never forced)
+        if: env.DRY_RUN != 'true' && steps.data_diff.outputs.changed == 'yes'
+        working-directory: simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["latest_vote_date"])' "$SITE_DIR/index.json")"
+          uv run python -m scripts.kf_votes.publish commit --repo "$DATA_DIR" --path data/processed/kf_votes \
+            --branch data/kf-votes --message "data(kf_votes): update roll-call outputs (latest vote $latest)"
+
+      - name: Wait until no publication, rendering or benchmark run can collide
+        id: quiet
+        if: env.DRY_RUN != 'true' && steps.website_diff.outputs.changed == 'yes'
+        working-directory: simulator
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          status=0
+          uv run python -m scripts.kf_votes.publish wait --repository "$GITHUB_REPOSITORY" --timeout-minutes 60 >> "$GITHUB_OUTPUT" || status=$?
+          if [ "$status" -eq 3 ]; then
+            echo "::warning::Website push deferred: a publication, rendering or benchmark run stayed active (or the clock was in 18:30-22:00 UTC); the next run copies it."
+            echo "Website push deferred." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: Commit and push the website copy (never forced)
+        if: env.DRY_RUN != 'true' && steps.quiet.outputs.quiet == 'yes' && steps.website_diff.outputs.changed == 'yes'
+        working-directory: simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["latest_vote_date"])' "$SITE_DIR/index.json")"
+          uv run python -m scripts.kf_votes.publish commit --repo ../website --path files/goteborg-kf \
+            --branch master --message "data(goteborg-kf): update roll-call files (latest vote $latest)"
+
+      - name: Report a failure as an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          title="Göteborg KF votes update failing"
+          body="The Göteborg KF votes workflow failed (event ${{ github.event_name }}, dry run ${DRY_RUN}): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. The forecast workflows are unaffected; the KF data on the website stays at its last published version."
+          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
