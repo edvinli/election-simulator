@@ -21,6 +21,12 @@
 # Protocols missing from the raw cache are downloaded again and must match the
 # manifest's SHA-256 or be recorded as replaced.
 #
+# An unreachable portal (scripts/kf_votes/outage.py): the build retries each
+# request for about 20 minutes, then rebuilds from the cached protocols and
+# exits 75. The run then passes with a warning, unless the previous completed
+# run also failed or was also unreachable; then it fails and the failure
+# issue is opened or commented.
+#
 # Triggers this workflow's pushes cause, checked against the other workflows:
 #   * The push to data/kf-votes is made with GITHUB_TOKEN. A GITHUB_TOKEN
 #     push starts no workflow (only workflow_dispatch and repository_dispatch
@@ -131,6 +137,7 @@ jobs:
             tests.test_kf_votes_parse \
             tests.test_kf_votes_build \
             tests.test_kf_votes_fetch \
+            tests.test_kf_votes_outage \
             tests.test_kf_votes_workflow \
             tests.test_riksdag_votes_publish
 
@@ -143,13 +150,34 @@ jobs:
           uv run python -m scripts.kf_votes.publish prepare --repo . --worktree "$DATA_DIR" >> "$GITHUB_OUTPUT"
           echo "data/kf-votes at $(git -C "$DATA_DIR" rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
+      # Exit 75: goteborg.se could not be reached (after the retries in
+      # scripts/kf_votes/fetch.py) and the outputs were rebuilt from the cached
+      # protocols. The next step decides whether that is tolerated.
       - name: Build
+        id: build
         working-directory: simulator
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          status=0
           uv run python -m scripts.kf_votes.build "$CRAWL" \
-            --output-dir "$DATA_DIR/data/processed/kf_votes" --site-dir "$SITE_DIR"
+            --output-dir "$DATA_DIR/data/processed/kf_votes" --site-dir "$SITE_DIR" || status=$?
+          if [ "$status" -eq 75 ]; then
+            echo "portal=unreachable" >> "$GITHUB_OUTPUT"
+            echo "goteborg.se was unreachable: built from the cached protocols." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          exit "$status"
+
+      # Tolerated (a warning) once; fails when the previous run also failed or
+      # also ran this step. The step name is read back by scripts/kf_votes/outage.py.
+      - name: "Portal unreachable: built from the cached protocols"
+        if: steps.build.outputs.portal == 'unreachable'
+        working-directory: simulator
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run python -m scripts.kf_votes.outage --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID"
 
       - name: Report the data-branch diff
         id: data_diff
