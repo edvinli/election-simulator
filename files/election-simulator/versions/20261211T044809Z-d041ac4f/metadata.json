@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.5",
+  "generated_at_utc": "2026-12-11T04:48:09.804264+00:00",
+  "as_of": "2026-12-11",
+  "election_date": "2030-09-08",
+  "model": {
+    "name": "ElectionSimulator",
+    "version": "1.2.1-rc1",
+    "candidate": "A",
+    "candidate_namespace": "botten_ada_benchmark_model_lineage; not the ElectionNoise challenger"
+  },
+  "election_noise_law": "pp_lw_gaussian",
+  "election_noise_candidate": "B",
+  "election_noise_namespace": "ElectionNoise v2 competition; B is the adopted challenger, CONTROL the superseded empirical bootstrap. Unrelated to model.candidate.",
+  "geography_baseline_year": 2026,
+  "source_repository": "edvinli/election-simulator",
+  "source_git_commit": "bf227b9675268dd90429e2d6dfed127b0e8aaa7e",
+  "source_worktree_clean": true,
+  "input_hashes": {
+    "poll_data_hash": "89b5e0a19f5683e3dcf1c8da4c70e87ca4aacbc0f5b169ccccb2cc18c5ab73ae",
+    "election_data_hash": "3a99ffb1b0fbef60d61712764a2136982ecf01c4879a43edc6d9a38ddb4ba0fc",
+    "mandate_data_hash": "444c457061abc8c9516f7aad6f35d6e85bb4d720f8244fb029d9b1438d3bd11e",
+    "geography_data_hash": "fb9f36b0df487c76d25619be3ab8f2a9077148e13a1517aa8651c532889c7e74",
+    "model_config_hash": "23bff38f417cd8320651c4b9c3e4cbcab970d65b1c6e36bf4fa14bda67edaed7",
+    "opinion_timeseries_hash": "117bd9824353615d34509b69a3d3591557f4e26932bbe9fb55fbce03521fb415",
+    "opinion_polls_hash": "43d621ba61b02ea34e0006454b498e9677bf88e923762ddd87c190e99f092004"
+  },
+  "deterministic_payload_sha256": "7661e4d1bdcb77bac5eb5b81ff63c26d736b34f5d4722f31895833fa3a5d2e79",
+  "rest_semantics": "REST is aggregate vote mass for modeled-as-ineligible parties; it cannot independently qualify or receive seats.",
+  "interval_semantics": "Central empirical predictive intervals at 50%, 80%, and 90%; they are not confidence intervals.",
+  "validation_note": "Historical validation is retrospective and not independent holdout validation."
+}
