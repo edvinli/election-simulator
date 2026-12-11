@@ -120,6 +120,17 @@ class StoreTests(unittest.TestCase):
         self.assertEqual((self.cache / "2026-11-26.pdf").read_bytes(), PDF)
         self.assertEqual(fresh.protocols, store.protocols)
 
+    def test_a_moved_but_identical_protocol_is_not_a_change(self) -> None:
+        store = self.store()
+        store.protocols["2026-11-26"] = {
+            "url": f"{DOCS}/OLD/$File/KF_protokoll_20261126_.signerad.pub.pdf", "filename": "KF_protokoll_20261126_.signerad.pub.pdf",
+            "bytes": len(PDF), "sha256": hashlib.sha256(PDF).hexdigest(), "retrieved_at_utc": "2026-12-10T00:00:00Z",
+        }
+        with self.assertNoLogs("scripts.kf_votes.fetch", "WARNING"):
+            changed = store.update([2026], revisit_days=45, today=date(2026, 12, 11))
+        self.assertEqual(changed, [])
+        self.assertEqual(store.protocols["2026-11-26"]["url"], f"{DOCS}/A2/$File/KF_protokoll_20261126_.signerad.pub.pdf")
+
     def test_two_protocols_for_one_meeting_fail(self) -> None:
         self.http.pages["https://goteborg.se/wps/portal/start/x/!ut/p/z1/def/?meeting=1"] = (
             MEETING_1 + f'<a href="{DOCS}/A9/$File/KF_protokoll_20261126.pdf">p2</a>'
