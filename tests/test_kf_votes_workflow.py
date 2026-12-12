@@ -179,7 +179,6 @@ class KfWorkflowTests(unittest.TestCase):
         self.assertIn("uses: astral-sh/setup-uv@v5", self.yaml)
         self.assertIn("uv python install 3.12", self.yaml)
         self.assertIn("uv sync --frozen --python 3.12", self.yaml)
-        self.assertIn("uses: actions/cache@v4", self.yaml)
         self.assertIn('title="Göteborg KF votes update failing"', self.yaml)
         self.assertIn("apt-get install -y -q --no-install-recommends poppler-utils", self.yaml)
         self.assertRegex(self.yaml, r"(?m)^\s*if: failure\(\)$")
@@ -197,6 +196,13 @@ class KfWorkflowTests(unittest.TestCase):
         self.assertIn("actions: read", self.yaml.split("\npermissions:\n", 1)[1].split("\njobs:", 1)[0])
         # Before every step that publishes, so a run that is not tolerated publishes nothing.
         self.assertLess(self.yaml.index("scripts.kf_votes.outage"), self.yaml.index("publish commit"))
+
+    def test_protocols_are_archived_on_the_data_branch(self) -> None:
+        build = next(step for step in self.yaml.split("\n      - ") if step.startswith("name: Build\n"))
+        self.assertIn('--cache-dir "$DATA_DIR/data/processed/kf_votes/protocols"', build)
+        self.assertNotIn("actions/cache", self.yaml)
+        # Committed with the outputs: the one data-branch path covers them.
+        self.assertIn("publish commit --repo \"$DATA_DIR\" --path data/processed/kf_votes", self.yaml)
 
     def test_runs_every_kf_test_module(self) -> None:
         modules = sorted(p.stem for p in (REPOSITORY_ROOT / "tests").glob("test_kf_votes_*.py"))

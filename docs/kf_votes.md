@@ -28,9 +28,12 @@ The portal starts in 2023. The protocols of the 2022–26 term's first meetings
 (October–December 2022) are not there, so session 2022/23 begins on
 2023-01-26.
 
-Downloaded protocols are cached in `data/raw/kf_votes/<date>.pdf`, which is
-git-ignored. `data/processed/kf_votes/manifest.json` records each protocol's
-URL, file name, size, SHA-256 and retrieval time.
+Locally, downloaded protocols are cached in `data/raw/kf_votes/<date>.pdf`,
+which is git-ignored. The scheduled workflow instead keeps them on the data
+branch, in `data/processed/kf_votes/protocols/<date>.pdf` on `data/kf-votes`,
+committed with the outputs, so the build never depends on goteborg.se still
+serving an old protocol. `data/processed/kf_votes/manifest.json` records each
+protocol's URL, file name, size, SHA-256 and retrieval time.
 
 - **Daily update.** It reads this year's listing (and last year's in January)
   and visits only meetings with no protocol in the manifest yet, plus those
