@@ -206,7 +206,9 @@ class ProtocolStore:
         previous = self.protocols.get(meeting)
         if previous and previous["url"] == url and previous["sha256"] == digest:
             return
-        if previous:
+        if previous and previous["sha256"] == digest:
+            LOGGER.info("%s: same protocol at a new URL (%s)", meeting, filename_of(url))
+        elif previous:
             LOGGER.warning("%s: protocol changed (%s -> %s)", meeting, previous["sha256"][:12], digest[:12])
         self.protocols[meeting] = {
             "url": url,

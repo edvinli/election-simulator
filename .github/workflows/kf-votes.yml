@@ -17,9 +17,14 @@
 # checkout and the build writes into it (--output-dir); the main checkout stays
 # clean, which is checked. Its manifest.json lists every protocol already
 # read; the update looks only for this year's new protocols (last year's too in
-# January) and every session and term is rebuilt from the cached protocols.
-# Protocols missing from the raw cache are downloaded again and must match the
-# manifest's SHA-256 or be recorded as replaced.
+# January) and every session and term is rebuilt from the protocols.
+#
+# The protocol PDFs are archived on data/kf-votes beside the outputs, in
+# data/processed/kf_votes/protocols/<date>.pdf (--cache-dir), and committed
+# with them: the build never depends on goteborg.se still serving an old
+# protocol or on an Actions cache surviving. A protocol listed in the manifest
+# but missing there (the first run, which starts from main's outputs) is
+# downloaded and must match the manifest's SHA-256 or be recorded as replaced.
 #
 # An unreachable portal (scripts/kf_votes/outage.py): the build retries each
 # request for about 20 minutes, then rebuilds from the cached protocols and
@@ -116,19 +121,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
           echo "Crawl: $CRAWL; dry run: $DRY_RUN" >> "$GITHUB_STEP_SUMMARY"
-
-      # Downloaded protocols (git-ignored) carry over between runs; a protocol
-      # missing from the cache is downloaded again and checked against the
-      # manifest. The key changes daily so a grown cache is saved.
-      - name: Restore the protocol cache
-        uses: actions/cache@v4
-        with:
-          path: simulator/data/raw/kf_votes
-          key: kf-votes-raw-${{ steps.plan.outputs.date }}
-          restore-keys: |
-            kf-votes-raw-
 
       - name: Test the kf_votes pipeline
         working-directory: simulator
@@ -161,7 +154,8 @@ jobs:
           set -uo pipefail
           status=0
           uv run python -m scripts.kf_votes.build "$CRAWL" \
-            --output-dir "$DATA_DIR/data/processed/kf_votes" --site-dir "$SITE_DIR" || status=$?
+            --output-dir "$DATA_DIR/data/processed/kf_votes" \
+            --cache-dir "$DATA_DIR/data/processed/kf_votes/protocols" --site-dir "$SITE_DIR" || status=$?
           if [ "$status" -eq 75 ]; then
             echo "portal=unreachable" >> "$GITHUB_OUTPUT"
             echo "goteborg.se was unreachable: built from the cached protocols." >> "$GITHUB_STEP_SUMMARY"
