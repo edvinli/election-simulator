@@ -3,15 +3,19 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import tempfile
 import unittest
+import urllib.error
 from datetime import date
 from pathlib import Path
 
-from scripts.kf_votes.constants import PORTAL_URL
+from scripts.kf_votes.constants import HTTP_ATTEMPTS, HTTP_RETRY_WAITS_SECONDS, HTTP_TIMEOUT_SECONDS, PORTAL_URL
 from scripts.kf_votes.fetch import (
     FetchError,
+    Http,
+    PortalUnreachable,
     ProtocolStore,
     list_meetings,
     protocol_links,
@@ -127,6 +131,103 @@ class StoreTests(unittest.TestCase):
         self.http.pages[f"{DOCS}/A2/"] = b"<html>error</html>"
         with self.assertRaisesRegex(FetchError, "not a PDF"):
             self.store().update([2026], today=date(2026, 12, 10))
+
+
+
+class FakeClock:
+    def __init__(self) -> None:
+        self.now, self.sleeps = 1000.0, []
+
+    def monotonic(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.sleeps.append(seconds)
+        self.now += seconds
+
+
+class FakeOpener:
+    """Plays ``outcomes`` in turn: bytes is a 200 response, an exception is
+    raised after ``elapsed`` seconds of the clock."""
+
+    def __init__(self, clock: FakeClock, outcomes: list) -> None:
+        self.clock, self.outcomes, self.calls = clock, list(outcomes), 0
+
+    def open(self, request, timeout):
+        self.calls += 1
+        assert timeout == HTTP_TIMEOUT_SECONDS
+        outcome, elapsed = self.outcomes.pop(0)
+        self.clock.now += elapsed
+        if isinstance(outcome, BaseException):
+            raise outcome
+        return _Response(request.full_url, outcome)
+
+
+class _Response(io.BytesIO):
+    def __init__(self, url: str, body: bytes) -> None:
+        super().__init__(body)
+        self._url = url
+
+    def geturl(self) -> str:
+        return self._url
+
+
+def http_with(outcomes: list) -> tuple[Http, FakeClock, FakeOpener]:
+    clock = FakeClock()
+    http = Http(sleep=clock.sleep, monotonic=clock.monotonic)
+    http._opener = opener = FakeOpener(clock, outcomes)
+    return http, clock, opener
+
+
+# What the 2026-12-11 23:20 UTC run saw: the IPv4 address gave no answer for
+# the whole timeout, then the IPv6 address failed at once (no IPv6 on the
+# runner), and only that last error was reported.
+UNREACHABLE = urllib.error.URLError(OSError(101, "Network is unreachable"))
+
+
+class HttpRetryTests(unittest.TestCase):
+    def test_an_outage_is_ridden_out(self) -> None:
+        http, clock, opener = http_with([(UNREACHABLE, HTTP_TIMEOUT_SECONDS), (UNREACHABLE, HTTP_TIMEOUT_SECONDS), (b"ok", 0.2)])
+        with self.assertLogs("scripts.kf_votes.fetch", "WARNING") as logs:
+            self.assertEqual(http.get(PORTAL_URL), (PORTAL_URL, b"ok"))
+        self.assertEqual(opener.calls, 3)
+        self.assertEqual(clock.sleeps, list(HTTP_RETRY_WAITS_SECONDS[:2]))
+        self.assertIn(f"no answer within {HTTP_TIMEOUT_SECONDS:.0f} s (last error: [Errno 101] Network is unreachable)", logs.output[0])
+        self.assertIn(f"attempt 1 of {HTTP_ATTEMPTS}, retrying in 60 s", logs.output[0])
+
+    def test_a_portal_that_stays_down_is_unreachable(self) -> None:
+        http, clock, opener = http_with([(UNREACHABLE, HTTP_TIMEOUT_SECONDS)] * HTTP_ATTEMPTS)
+        with self.assertLogs("scripts.kf_votes.fetch", "WARNING"):
+            with self.assertRaises(PortalUnreachable) as caught:
+                http.get(PORTAL_URL)
+        self.assertEqual(opener.calls, HTTP_ATTEMPTS)
+        self.assertEqual(clock.sleeps, list(HTTP_RETRY_WAITS_SECONDS))
+        waited = sum(HTTP_RETRY_WAITS_SECONDS) + HTTP_ATTEMPTS * HTTP_TIMEOUT_SECONDS
+        self.assertIn(f"no answer within {HTTP_TIMEOUT_SECONDS:.0f} s", str(caught.exception))
+        self.assertIn(f"{HTTP_ATTEMPTS} attempts over {waited:.0f} s", str(caught.exception))
+        self.assertGreaterEqual(sum(HTTP_RETRY_WAITS_SECONDS), 20 * 60)
+
+    def test_a_quick_refusal_is_named_as_such(self) -> None:
+        refused = urllib.error.URLError(ConnectionRefusedError(111, "Connection refused"))
+        http, _, _ = http_with([(refused, 0.05)] * HTTP_ATTEMPTS)
+        with self.assertLogs("scripts.kf_votes.fetch", "WARNING"):
+            with self.assertRaisesRegex(PortalUnreachable, r"Connection refused \(after 0\.1 s\)"):
+                http.get(PORTAL_URL)
+
+    def test_server_errors_are_retried(self) -> None:
+        busy = urllib.error.HTTPError(PORTAL_URL, 503, "Service Unavailable", {}, None)
+        http, clock, _ = http_with([(busy, 0.1), (b"ok", 0.1)])
+        with self.assertLogs("scripts.kf_votes.fetch", "WARNING"):
+            self.assertEqual(http.get(PORTAL_URL)[1], b"ok")
+        self.assertEqual(clock.sleeps, [HTTP_RETRY_WAITS_SECONDS[0]])
+
+    def test_a_missing_page_is_not_an_outage(self) -> None:
+        missing = urllib.error.HTTPError(PORTAL_URL, 404, "Not Found", {}, None)
+        http, clock, opener = http_with([(missing, 0.1)])
+        with self.assertRaises(FetchError) as caught:
+            http.get(PORTAL_URL)
+        self.assertNotIsInstance(caught.exception, PortalUnreachable)
+        self.assertEqual((opener.calls, clock.sleeps), (1, []))
 
 
 if __name__ == "__main__":

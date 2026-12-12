@@ -41,8 +41,17 @@ DOCUMENT_HOST = "https://www4.goteborg.se/"
 # snabbprotokoll, yttrandeprotokoll, protokollsutdrag and the protocols of
 # immediate adjustment ("omedelbar justering", "OJ") are other documents.
 PROTOCOL_FILENAME = re.compile(r"^kf_?protokoll[_ ]", re.I)
-HTTP_TIMEOUT_SECONDS = 120
-HTTP_ATTEMPTS = 4
+# One request: no answer within HTTP_TIMEOUT_SECONDS is a failed attempt. A
+# connection failure, a timeout, HTTP 5xx or 429 is retried after each of
+# HTTP_RETRY_WAITS_SECONDS in turn, so one request rides out about 20
+# minutes of portal outage (goteborg.se was unreachable for ~10 minutes
+# around 23:20 UTC on 2026-12-11).
+HTTP_TIMEOUT_SECONDS = 30
+HTTP_RETRY_WAITS_SECONDS = (60.0, 300.0, 900.0)
+HTTP_ATTEMPTS = len(HTTP_RETRY_WAITS_SECONDS) + 1
+# The build exits with this status (EX_TEMPFAIL) when the portal could not
+# be reached but the outputs were rebuilt from the cached protocols.
+EXIT_PORTAL_UNREACHABLE = 75
 HTTP_MIN_INTERVAL_SECONDS = 1.0
 USER_AGENT = "kf-votes-pipeline/1.0 (+https://github.com/edvinli/election-simulator)"
 

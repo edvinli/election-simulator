@@ -51,6 +51,7 @@ from .constants import (
     DEFAULT_CACHE_DIR,
     DEFAULT_OUTPUT_DIR,
     ELECTION_YEARS,
+    EXIT_PORTAL_UNREACHABLE,
     MANIFEST_FILENAME,
     MOTFORSLAG_HEADING,
     PROCEDURAL_PROPOSITION,
@@ -59,7 +60,7 @@ from .constants import (
     SEATS,
     TERM_START_MONTH_DAY,
 )
-from .fetch import ProtocolStore, all_years, years_to_update
+from .fetch import PortalUnreachable, ProtocolStore, all_years, years_to_update
 from .parse import ParseError, Protocol, check_vote, parse_protocol_text, pdf_text
 
 LOGGER = logging.getLogger("scripts.kf_votes.build")
@@ -353,10 +354,20 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     now = datetime.now(timezone.utc).replace(microsecond=0)
     store = ProtocolStore(args.cache_dir, args.output_dir / MANIFEST_FILENAME)
+    unreachable = None
     if args.update or args.crawl_all:
         years = all_years(now.date()) if args.crawl_all else years_to_update(now.date())
-        changed = store.update(years, revisit_days=45, today=now.date())
-        print(f"protocols added or replaced: {' '.join(changed) or 'none'}")
+        try:
+            changed = store.update(years, revisit_days=45, today=now.date())
+        except PortalUnreachable as error:
+            # The portal is down, not changed: rebuild from the cached
+            # protocols (any downloaded before the failure are kept) and say so
+            # in the exit status. A protocol missing from the cache still fails.
+            unreachable = str(error)
+            LOGGER.warning("portal unreachable, building from the cached protocols: %s", error)
+            print("protocols added or replaced: not checked, the portal was unreachable")
+        else:
+            print(f"protocols added or replaced: {' '.join(changed) or 'none'}")
     store.ensure_cached(offline=args.offline)
     store.write_manifest()
     written = build(
@@ -371,6 +382,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         written.update(export_site(args.output_dir, args.site_dir))
     for path, size in sorted(written.items()):
         print(f"{size:>10}  {path}")
+    if unreachable is not None:
+        print(f"portal unreachable: {unreachable}", file=sys.stderr)
+        return EXIT_PORTAL_UNREACHABLE
     return 0
 
 

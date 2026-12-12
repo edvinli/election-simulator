@@ -184,6 +184,20 @@ class KfWorkflowTests(unittest.TestCase):
         self.assertIn("apt-get install -y -q --no-install-recommends poppler-utils", self.yaml)
         self.assertRegex(self.yaml, r"(?m)^\s*if: failure\(\)$")
 
+    def test_an_unreachable_portal_is_decided_by_the_outage_step(self) -> None:
+        steps = self.yaml.split("\n      - ")
+        build = next(step for step in steps if step.startswith("name: Build\n"))
+        self.assertIn("id: build", build)
+        self.assertIn('if [ "$status" -eq 75 ]; then', build)
+        self.assertIn('echo "portal=unreachable" >> "$GITHUB_OUTPUT"', build)
+        self.assertIn('exit "$status"', build)
+        decide = next(step for step in steps if "scripts.kf_votes.outage" in step)
+        self.assertIn("if: steps.build.outputs.portal == 'unreachable'", decide)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", decide)
+        self.assertIn("actions: read", self.yaml.split("\npermissions:\n", 1)[1].split("\njobs:", 1)[0])
+        # Before every step that publishes, so a run that is not tolerated publishes nothing.
+        self.assertLess(self.yaml.index("scripts.kf_votes.outage"), self.yaml.index("publish commit"))
+
     def test_runs_every_kf_test_module(self) -> None:
         modules = sorted(p.stem for p in (REPOSITORY_ROOT / "tests").glob("test_kf_votes_*.py"))
         modules.append("test_riksdag_votes_publish")  # the shared git steps

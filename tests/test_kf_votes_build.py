@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
+import hashlib
+import io
 import json
 import tempfile
 import unittest
@@ -21,7 +24,8 @@ from scripts.kf_votes.build import (
     term_label,
     term_sessions,
 )
-from scripts.kf_votes.fetch import ProtocolStore
+from scripts.kf_votes.constants import EXIT_PORTAL_UNREACHABLE
+from scripts.kf_votes.fetch import FetchError, PortalUnreachable, ProtocolStore
 from scripts.kf_votes.parse import parse_protocol_text
 from tests import kf_votes_fixtures as fx
 
@@ -149,6 +153,44 @@ class BuildTests(unittest.TestCase):
         before = {p: p.read_bytes() for p in self.out.rglob("*.json")}
         self.run_build("2026-12-11T06:11:00Z")
         self.assertEqual(before, {p: p.read_bytes() for p in self.out.rglob("*.json")})
+
+
+    def run_main(self, update) -> tuple[int, str]:
+        """build.main --update with the portal replaced by ``update``."""
+        self.store.protocols = {
+            day: dict(record, sha256=hashlib.sha256(b"%PDF fake").hexdigest(), bytes=9)
+            for day, record in self.store.protocols.items()
+        }
+        self.store.write_manifest()
+        stdout = io.StringIO()
+        with mock.patch.object(kf_build, "pdf_text", side_effect=lambda path: self.texts[str(path)]), \
+                mock.patch.object(kf_build, "code_commit", return_value={"code_commit": "x"}), \
+                mock.patch.object(ProtocolStore, "update", side_effect=update), \
+                contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(io.StringIO()), \
+                self.assertLogs("scripts.kf_votes.build", "WARNING") if isinstance(update, PortalUnreachable) else contextlib.nullcontext():
+            status = kf_build.main(["--update", "--cache-dir", str(self.cache), "--output-dir", str(self.out)])
+        return status, stdout.getvalue()
+
+    def test_an_unreachable_portal_builds_from_the_cache(self) -> None:
+        status, out = self.run_main(PortalUnreachable("GET x: no answer within 30 s; 4 attempts over 1320 s"))
+        self.assertEqual(status, EXIT_PORTAL_UNREACHABLE)
+        self.assertIn("not checked, the portal was unreachable", out)
+        self.assertEqual(self.load("term-2022-26/summary.json")["counts"]["votes_analysis"], 4)
+
+    def test_a_reachable_portal_exits_0(self) -> None:
+        status, out = self.run_main(lambda *args, **kwargs: [])
+        self.assertEqual(status, 0)
+        self.assertIn("protocols added or replaced: none", out)
+
+    def test_an_unreachable_portal_with_a_protocol_missing_from_the_cache_fails(self) -> None:
+        (self.cache / "2025-11-27.pdf").unlink()
+        with mock.patch.object(ProtocolStore, "_download", side_effect=PortalUnreachable("GET y: down")):
+            with self.assertRaises(PortalUnreachable):
+                self.run_main(PortalUnreachable("GET x: down"))
+
+    def test_a_changed_portal_still_fails(self) -> None:
+        with self.assertRaisesRegex(FetchError, "no search form"):
+            self.run_main(FetchError("no search form on the portal"))
 
 
 if __name__ == "__main__":

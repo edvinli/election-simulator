@@ -39,6 +39,7 @@ from .constants import (
     FIRST_YEAR,
     HTTP_ATTEMPTS,
     HTTP_MIN_INTERVAL_SECONDS,
+    HTTP_RETRY_WAITS_SECONDS,
     HTTP_TIMEOUT_SECONDS,
     PORTAL_NAMND,
     PORTAL_URL,
@@ -53,6 +54,12 @@ SCHEMA_VERSION = "1.0"
 
 class FetchError(RuntimeError):
     pass
+
+
+class PortalUnreachable(FetchError):
+    """Every attempt failed without an answer from the server (connection
+    refused or unreachable, timeout) or with HTTP 5xx/429: the portal is down,
+    not changed. An HTTP 4xx or a page that cannot be read is a FetchError."""
 
 
 def utc_now_iso() -> str:
@@ -73,12 +80,13 @@ class Http:
 
     def get(self, url: str) -> tuple[str, bytes]:
         """(final URL, body)."""
+        first = self._monotonic()
         for attempt in range(1, HTTP_ATTEMPTS + 1):
             if self._last is not None:
                 wait = HTTP_MIN_INTERVAL_SECONDS - (self._monotonic() - self._last)
                 if wait > 0:
                     self._sleep(wait)
-            self._last = self._monotonic()
+            started = self._last = self._monotonic()
             request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             try:
                 with self._opener.open(request, timeout=HTTP_TIMEOUT_SECONDS) as response:
@@ -88,12 +96,25 @@ class Http:
                     raise FetchError(f"GET {url}: HTTP {error.code}") from error
                 problem = f"HTTP {error.code}"
             except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
-                problem = str(error)
+                problem = _connection_problem(error, self._monotonic() - started)
             if attempt == HTTP_ATTEMPTS:
-                raise FetchError(f"GET {url}: {problem} after {attempt} attempts")
-            LOGGER.warning("GET %s: %s; retrying", url, problem)
-            self._sleep(2.0**attempt)
+                total = self._monotonic() - first
+                raise PortalUnreachable(f"GET {url}: {problem}; {attempt} attempts over {total:.0f} s")
+            wait = HTTP_RETRY_WAITS_SECONDS[attempt - 1]
+            LOGGER.warning("GET %s: %s; attempt %d of %d, retrying in %.0f s", url, problem, attempt, HTTP_ATTEMPTS, wait)
+            self._sleep(wait)
         raise AssertionError("unreachable")
+
+
+def _connection_problem(error: Exception, elapsed: float) -> str:
+    """What went wrong, said plainly. A host with IPv4 and IPv6 addresses
+    reports only its last address's error: on a runner without IPv6, an IPv4
+    connection that never answered shows up as "Network is unreachable"
+    after the whole timeout, so a failure that took the timeout is a timeout."""
+    reason = getattr(error, "reason", error)
+    if elapsed >= HTTP_TIMEOUT_SECONDS - 1:
+        return f"no answer within {HTTP_TIMEOUT_SECONDS:.0f} s (last error: {reason})"
+    return f"{reason} (after {elapsed:.1f} s)"
 
 
 # --- the portal ------------------------------------------------------------------

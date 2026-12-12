@@ -38,6 +38,9 @@ URL, file name, size, SHA-256 and retrieval time.
 - **Missing cache file.** A protocol that is missing from the cache is
   downloaded again. If its hash changed, it is recorded as replaced.
 - **Request pacing.** Requests are at least one second apart.
+- **Retries.** A request with no answer within 30 seconds, a connection
+  error, HTTP 5xx or 429 is retried after 1, 5 and 15 minutes. HTTP 4xx and
+  pages that cannot be read fail at once.
 
 ## Reading a protocol (`parse.py`)
 
@@ -165,6 +168,12 @@ The workflow runs daily at 06:11 UTC and works like the riksdag workflow.
   refuses every other path and branch.
 - **Dispatch inputs.** `dry_run` defaults to true. `crawl_all` looks at every
   year instead of only the current one.
+- **Portal outages.** If goteborg.se still cannot be reached after the
+  retries, the build rebuilds from the cached protocols and exits 75. The run
+  passes with a warning, unless the previous completed run also failed or was
+  also unreachable; then it fails and the failure issue is opened or
+  commented (`scripts/kf_votes/outage.py`). A protocol missing from the cache
+  still fails the run.
 
 ## Caveats
 
