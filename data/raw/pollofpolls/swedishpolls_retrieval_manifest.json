@@ -1,8 +1,8 @@
 {
   "acquisition_diagnostics": [
     {
-      "byte_length": 273550,
-      "bytes": 273550,
+      "byte_length": 273640,
+      "bytes": 273640,
       "content_type": "text/plain; charset=utf-8",
       "final_host": "raw.githubusercontent.com",
       "final_host_path": "raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv",
@@ -39,23 +39,23 @@
   },
   "sources": {
     "swedishpolls": {
-      "bytes": 273550,
+      "bytes": 273640,
       "final_host": "raw.githubusercontent.com",
       "final_path": "/MansMeg/SwedishPolls/master/Data/Polls.csv",
       "final_url": "https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv",
       "http_headers": {
-        "content-length": "273550",
+        "content-length": "273640",
         "content-type": "text/plain; charset=utf-8",
-        "date": "Tue, 15 Dec 2026 10:47:46 GMT",
-        "etag": "\"9675879b70bf4d0baccac47abd87d9bce766937f1e9acf6489e7d801d62efc1c\""
+        "date": "Tue, 15 Dec 2026 21:32:28 GMT",
+        "etag": "\"61fedf581d2c89c7d3ad81afd5c09ffbb4e0c79f08cbedf0b7f0ca9c13e9b220\""
       },
       "http_status": 200,
       "raw_filename": "swedishpolls_polls.csv",
       "retrieval_method": "direct_repository_http",
       "retrieval_url": "https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv",
-      "retrieved_at": "2026-12-15T10:47:46+00:00",
+      "retrieved_at": "2026-12-15T21:32:28+00:00",
       "semantic_validation": "PASS",
-      "sha256": "5f32d3e66b81d89cb6ecb7023a1f5cc288ff2fd23b988118d655074b8fad3b31",
+      "sha256": "67676bcf3a748d1df0fd16c3c1cdd1118546b5fef98a1fd52bd17907e88f1926",
       "source_key": "swedishpolls",
       "source_page_url": "https://github.com/MansMeg/SwedishPolls/blob/master/Data/Polls.csv",
       "source_url": "https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv",
@@ -69,7 +69,7 @@
       "http_headers": {
         "content-length": "22726",
         "content-type": "text/plain; charset=utf-8",
-        "date": "Tue, 15 Dec 2026 10:47:46 GMT",
+        "date": "Tue, 15 Dec 2026 21:32:29 GMT",
         "etag": "\"8d575ef90c4f8cb29636a1541c97a85df5e5aa8d777ea99715aafdbcd5f725b2\""
       },
       "http_status": 200,

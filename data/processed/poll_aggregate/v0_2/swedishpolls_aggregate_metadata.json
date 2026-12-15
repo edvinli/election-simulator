@@ -1215,12 +1215,12 @@
     },
     "polls": {
       "path": "swedishpolls_individual_polls.csv",
-      "sha256": "b751d57e14bd83adef96b9d2eac62bb91ca42e7ef1f7effaf92c572f0c33b55b"
+      "sha256": "347e24e09effa6d14e1222c583edda9e08c9865971e4c930deb88b6a059eb645"
     }
   },
   "last_date": "2026-12-15",
   "overlap_discounted_count": 151,
-  "polls_used": 1647,
+  "polls_used": 1648,
   "reported_level": "consensus_reading",
   "rows": 5925,
   "segments": [
