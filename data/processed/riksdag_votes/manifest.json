@@ -5395,6 +5395,12 @@
    "sha256": "5104f5543dcb3f0d4fd1b7aa130c55a7ff823aa32085698a54b9d2914d6956e2",
    "url": "https://data.riksdagen.se/utskottsforslag/HE01AU3.json"
   },
+  "utskottsforslag-202627-HE01CU1.json": {
+   "bytes": 7959,
+   "retrieved_at_utc": "2026-12-16T17:35:54Z",
+   "sha256": "673c1eaf38b7733a27c01a6be20a0cd4edd5787516225512b941d5a6fbc0917a",
+   "url": "https://data.riksdagen.se/utskottsforslag/HE01CU1.json"
+  },
   "utskottsforslag-202627-HE01CU2.json": {
    "bytes": 10362,
    "retrieved_at_utc": "2026-11-25T17:39:27Z",
@@ -5443,6 +5449,18 @@
    "sha256": "6b760cff9be899c68895c9de647bcf4ca202a74728c9d69845446bb4589c4633",
    "url": "https://data.riksdagen.se/utskottsforslag/HE01KrU3.json"
   },
+  "utskottsforslag-202627-HE01SfU1.json": {
+   "bytes": 7341,
+   "retrieved_at_utc": "2026-12-16T17:35:55Z",
+   "sha256": "91a2ef22ef73f61f87e3c0726ba586f7a53d8f2822e6316a88ee41f02761be9b",
+   "url": "https://data.riksdagen.se/utskottsforslag/HE01SfU1.json"
+  },
+  "utskottsforslag-202627-HE01SfU4.json": {
+   "bytes": 6058,
+   "retrieved_at_utc": "2026-12-16T17:35:55Z",
+   "sha256": "68249b0ad9929e298998957b9a30dd2a8bb2bb00191fd25572444cabe81519e5",
+   "url": "https://data.riksdagen.se/utskottsforslag/HE01SfU4.json"
+  },
   "utskottsforslag-202627-HE01SoU3.json": {
    "bytes": 12368,
    "retrieved_at_utc": "2026-11-25T17:39:29Z",
@@ -5454,6 +5472,24 @@
    "retrieved_at_utc": "2026-12-03T08:16:04Z",
    "sha256": "81be541e68dcdc33cfdf442c546ab742b490d52559f24b6ae01cf22c34ad02d3",
    "url": "https://data.riksdagen.se/utskottsforslag/HE01UF%C3%B6U1.json"
+  },
+  "utskottsforslag-202627-HE01UU1.json": {
+   "bytes": 6833,
+   "retrieved_at_utc": "2026-12-16T17:35:56Z",
+   "sha256": "d710e8622854c017d403ee94cc627c20c33be817ceb0c6b0b44edf33b3f76da0",
+   "url": "https://data.riksdagen.se/utskottsforslag/HE01UU1.json"
+  },
+  "utskottsforslag-202627-HE01UU2.json": {
+   "bytes": 6883,
+   "retrieved_at_utc": "2026-12-16T17:35:56Z",
+   "sha256": "6d46e1c629f1f7d564c3b7c47d575a0249302f117fd5177b9361bac73cf1cdff",
+   "url": "https://data.riksdagen.se/utskottsforslag/HE01UU2.json"
+  },
+  "utskottsforslag-202627-HE01UbU2.json": {
+   "bytes": 7060,
+   "retrieved_at_utc": "2026-12-16T17:35:57Z",
+   "sha256": "dc8e5b77976df290f8ffa9ce2de8101ee314f20470d5800fee3c8a4018ce6dcc",
+   "url": "https://data.riksdagen.se/utskottsforslag/HE01UbU2.json"
   },
   "utskottsforslag-202627-HE191015-1.json": {
    "bytes": 1193,
@@ -5498,9 +5534,9 @@
    "url": "https://data.riksdagen.se/dataset/votering/votering-202526.json.zip"
   },
   "votering-202627.json.zip": {
-   "bytes": 314293,
-   "retrieved_at_utc": "2026-12-09T21:44:02Z",
-   "sha256": "54b729f68f36499b7fa3fb1b9a28898f3d6869570d9b228c60b8d93db4419111",
+   "bytes": 314123,
+   "retrieved_at_utc": "2026-12-16T17:35:37Z",
+   "sha256": "0df7c585a5d5ab576f110f573084a7104915778e4d0a31fff70bc8412a58e50d",
    "url": "https://data.riksdagen.se/dataset/votering/votering-202627.json.zip"
   },
   "votering-meta-202223-1238B135-3B17-41B6-9AF5-42A2D6A0BF13.json": {
@@ -5539,11 +5575,23 @@
    "sha256": "8fd3590ab776e544a9a625c5e9170dc8bb2d7e65081313cefad315c4a0c4ea7a",
    "url": "https://data.riksdagen.se/votering/E8FB66FF-62FC-4999-9745-FDB0009ADCD5/json"
   },
+  "votering-meta-202627-15AFB4B8-44B0-4AF2-8360-E6B9A8B7CFB7.json": {
+   "bytes": 289847,
+   "retrieved_at_utc": "2026-12-16T17:35:39Z",
+   "sha256": "12f81560764879cf8d4c0820d796b46c8adeb0407ba47ec736caef8e622870e2",
+   "url": "https://data.riksdagen.se/votering/15AFB4B8-44B0-4AF2-8360-E6B9A8B7CFB7/json"
+  },
   "votering-meta-202627-1B990602-1D92-432B-A378-E867376E0A6B.json": {
    "bytes": 1186,
    "retrieved_at_utc": "2026-11-19T17:12:21Z",
    "sha256": "216cb17bd0c5c0e8fd687e169592ce527a7e1500519a90767a19e797e7269207",
    "url": "https://data.riksdagen.se/votering/1B990602-1D92-432B-A378-E867376E0A6B/json"
+  },
+  "votering-meta-202627-292B57E0-1B69-48B4-A32F-9F9C6604EF37.json": {
+   "bytes": 290502,
+   "retrieved_at_utc": "2026-12-16T17:35:43Z",
+   "sha256": "91ed28135737eab03980f1d293e3592f7c993d492d9bcb0a7e495bae16fd3673",
+   "url": "https://data.riksdagen.se/votering/292B57E0-1B69-48B4-A32F-9F9C6604EF37/json"
   },
   "votering-meta-202627-3C26FA04-DAA4-4E03-B135-C55FD0B8567F.json": {
    "bytes": 1186,
@@ -5551,11 +5599,35 @@
    "sha256": "63a32006937bb29502e31a3d14474cfac8b27687f2a06fa29e8329a3192a3c23",
    "url": "https://data.riksdagen.se/votering/3C26FA04-DAA4-4E03-B135-C55FD0B8567F/json"
   },
+  "votering-meta-202627-6091B285-D28F-4DEF-A7DE-9E9273A4DAE6.json": {
+   "bytes": 289837,
+   "retrieved_at_utc": "2026-12-16T17:35:46Z",
+   "sha256": "e11d5ba0dae87d4a9101c525bdd4f943bbd9127f088595aed4b417b37eca9225",
+   "url": "https://data.riksdagen.se/votering/6091B285-D28F-4DEF-A7DE-9E9273A4DAE6/json"
+  },
+  "votering-meta-202627-63BC5FD8-3F5F-4808-AAB8-9C185D637C49.json": {
+   "bytes": 289837,
+   "retrieved_at_utc": "2026-12-16T17:35:48Z",
+   "sha256": "44e9e9eb93e9b1cf0eb1734e1d6a60dc99f436f1c5858ce247cbf8002e163bf2",
+   "url": "https://data.riksdagen.se/votering/63BC5FD8-3F5F-4808-AAB8-9C185D637C49/json"
+  },
   "votering-meta-202627-7FB43D2B-8153-4CCF-A955-C34FE9CC5AFC.json": {
    "bytes": 1187,
    "retrieved_at_utc": "2026-11-30T19:45:13Z",
    "sha256": "e8b77e280f92c9ad1375b9b161da14333ae74430d0cd113a1446c1bdf2e5977d",
    "url": "https://data.riksdagen.se/votering/7FB43D2B-8153-4CCF-A955-C34FE9CC5AFC/json"
+  },
+  "votering-meta-202627-82E75974-EF23-45DD-BE79-EF3FD332C85D.json": {
+   "bytes": 290521,
+   "retrieved_at_utc": "2026-12-16T17:35:51Z",
+   "sha256": "ad9c1837245b08d39c96eacaf2a1b54ec71a92440b98b45b04e3c4d77f44c934",
+   "url": "https://data.riksdagen.se/votering/82E75974-EF23-45DD-BE79-EF3FD332C85D/json"
+  },
+  "votering-meta-202627-C74DB21F-1DAB-42BB-B8E3-341C731BCFD4.json": {
+   "bytes": 290518,
+   "retrieved_at_utc": "2026-12-16T17:35:53Z",
+   "sha256": "4d3c3834446113b9e520d9f95de9f2eb3ef552b979d3119013c107d30f8dd528",
+   "url": "https://data.riksdagen.se/votering/C74DB21F-1DAB-42BB-B8E3-341C731BCFD4/json"
   },
   "voteringlista-202223-bet-1017-1.json": {
    "bytes": 280381,
@@ -5599,10 +5671,46 @@
    "sha256": "b0cdca2cbbd5ea6ec2c3f8ab4e9cd91853ec0f6e7f326e473210c7fffb349b5b",
    "url": "https://data.riksdagen.se/voteringlista/?rm=2025%2F26&sz=20000&utformat=json&gruppering=votering_id"
   },
+  "voteringlista-202627-bet-CU1.json": {
+   "bytes": 282244,
+   "retrieved_at_utc": "2026-12-16T17:35:41Z",
+   "sha256": "22d69fc1c8fd8d54710f5b852e9962131241b7fe105bb3f721f534ca7a40cdaa",
+   "url": "https://data.riksdagen.se/voteringlista/?rm=2026%2F27&bet=CU1&sz=20000&utformat=json&gruppering="
+  },
+  "voteringlista-202627-bet-SfU1.json": {
+   "bytes": 282928,
+   "retrieved_at_utc": "2026-12-16T17:35:44Z",
+   "sha256": "51102f3592f1f9e201bb7256f6ea71b90ead8126b09f4d242043491ea05cea27",
+   "url": "https://data.riksdagen.se/voteringlista/?rm=2026%2F27&bet=SfU1&sz=20000&utformat=json&gruppering="
+  },
+  "voteringlista-202627-bet-SfU4.json": {
+   "bytes": 283040,
+   "retrieved_at_utc": "2026-12-16T17:35:54Z",
+   "sha256": "52a33b43d214de5c16474e02846d36b03b20f98e4070f16e21d04a9bd2af4220",
+   "url": "https://data.riksdagen.se/voteringlista/?rm=2026%2F27&bet=SfU4&sz=20000&utformat=json&gruppering="
+  },
+  "voteringlista-202627-bet-UU1.json": {
+   "bytes": 282338,
+   "retrieved_at_utc": "2026-12-16T17:35:49Z",
+   "sha256": "977cacc7d1310902541d7119b8781ab5c27343f043abeb3f4369ded4b268d96f",
+   "url": "https://data.riksdagen.se/voteringlista/?rm=2026%2F27&bet=UU1&sz=20000&utformat=json&gruppering="
+  },
+  "voteringlista-202627-bet-UU2.json": {
+   "bytes": 282338,
+   "retrieved_at_utc": "2026-12-16T17:35:47Z",
+   "sha256": "89e5077535af33c97d801b720616f115519294ec0a8af71e26d2d9dfa4ef5014",
+   "url": "https://data.riksdagen.se/voteringlista/?rm=2026%2F27&bet=UU2&sz=20000&utformat=json&gruppering="
+  },
+  "voteringlista-202627-bet-UbU2.json": {
+   "bytes": 283037,
+   "retrieved_at_utc": "2026-12-16T17:35:51Z",
+   "sha256": "a2b1822843ecdd9d65c13ffbc9ddda7aaf55d8ba11248e1d41d99abfbd10a898",
+   "url": "https://data.riksdagen.se/voteringlista/?rm=2026%2F27&bet=UbU2&sz=20000&utformat=json&gruppering="
+  },
   "voteringlista-202627-register.json": {
-   "bytes": 3928,
-   "retrieved_at_utc": "2026-12-09T21:44:01Z",
-   "sha256": "38e1d1ebb2e87f552712b6af6a70821ab714769ba0b66d03ac45003d2553dd72",
+   "bytes": 5020,
+   "retrieved_at_utc": "2026-12-16T17:35:36Z",
+   "sha256": "e71fa7ea6a68ab51033999e2fd595cbdb6ac8c1f272d97960a60c8a47d38777d",
    "url": "https://data.riksdagen.se/voteringlista/?rm=2026%2F27&sz=20000&utformat=json&gruppering=votering_id"
   }
  },
