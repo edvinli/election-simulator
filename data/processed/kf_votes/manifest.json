@@ -319,16 +319,16 @@
   "2026-11-12": {
    "bytes": 920431,
    "filename": "KF_protokoll_261112_signerad.pub.pdf",
-   "retrieved_at_utc": "2026-12-12T22:01:07Z",
+   "retrieved_at_utc": "2026-12-16T17:04:08Z",
    "sha256": "cbd6a43d3e7de1603a325a2689945ab5c9b901abcc7c1f789d455e6ccf4e413f",
-   "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/SamrumPortal.nsf/75AFCEB7D402CB87C1258EBB0054C9B2/$File/KF_protokoll_261112_signerad.pub.pdf"
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/75AFCEB7D402CB87C1258EBB0054C9B2/$File/KF_protokoll_261112_signerad.pub.pdf"
   },
   "2026-11-26": {
    "bytes": 2458934,
    "filename": "KF_protokoll_20261126_.signerad.pub.pdf",
-   "retrieved_at_utc": "2026-12-12T22:01:12Z",
+   "retrieved_at_utc": "2026-12-16T17:04:13Z",
    "sha256": "5ea87daed7bf74f48841c5a31e6fd9bd0d249452347e724d1971cd4c0c09d2b8",
-   "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/SamrumPortal.nsf/89B96AC7AA9D8BC2C1258EC90044EDE6/$File/KF_protokoll_20261126_.signerad.pub.pdf"
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/89B96AC7AA9D8BC2C1258EC90044EDE6/$File/KF_protokoll_20261126_.signerad.pub.pdf"
   }
  },
  "role": "kf_votes_source_manifest",
