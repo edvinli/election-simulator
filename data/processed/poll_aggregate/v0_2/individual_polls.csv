@@ -1,4 +1,12 @@
 poll_id,pollster,pollster_original,interview_start,interview_end,publication_date,party,support,source_value,support_status,sample_size,poll_method,source_url,retrieved_at,metadata_source_url,metadata_retrieved_at,metadata_match_status,metadata_row_source_references_json
+swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,M,27.0,27.0,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,L,2.6,2.6,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,C,3.5,3.5,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,KD,5.8,5.8,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,S,25.9,25.9,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,V,8.3,8.3,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,MP,8.2,8.2,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,SD,17.3,17.3,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
 swp-3f16441be6c6a4826904,Ipsos,Ipsos,2026-12-01,2026-12-14,2026-12-15,M,24.0,24.0,reported,1726,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
 swp-3f16441be6c6a4826904,Ipsos,Ipsos,2026-12-01,2026-12-14,2026-12-15,L,3.0,3.0,reported,1726,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
 swp-3f16441be6c6a4826904,Ipsos,Ipsos,2026-12-01,2026-12-14,2026-12-15,C,4.0,4.0,reported,1726,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
