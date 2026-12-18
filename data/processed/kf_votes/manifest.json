@@ -329,6 +329,13 @@
    "retrieved_at_utc": "2026-12-16T17:04:13Z",
    "sha256": "5ea87daed7bf74f48841c5a31e6fd9bd0d249452347e724d1971cd4c0c09d2b8",
    "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/89B96AC7AA9D8BC2C1258EC90044EDE6/$File/KF_protokoll_20261126_.signerad.pub.pdf"
+  },
+  "2026-12-10": {
+   "bytes": 2599081,
+   "filename": "KF_protokoll_20261210.signerad.pub.pdf",
+   "retrieved_at_utc": "2026-12-18T12:32:16Z",
+   "sha256": "cb431b23645671866116533710a7bfd0cdc9cc2797ecc99c97b64a75ec91bddf",
+   "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/samrumportal.nsf/7DC9AF3972BD3C86C1258ED10035B223/$File/KF_protokoll_20261210.signerad.pub.pdf"
   }
  },
  "role": "kf_votes_source_manifest",
