@@ -1,4 +1,12 @@
 poll_id,pollster,pollster_original,interview_start,interview_end,publication_date,party,support,source_value,support_status,sample_size,poll_method,source_url,retrieved_at,metadata_source_url,metadata_retrieved_at,metadata_match_status,metadata_row_source_references_json
+swp-1fc35d0ff02ae9bd30dc,Sentio,Sentio,2026-12-11,2026-12-16,2026-12-19,M,22.1,22.1,reported,835,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-1fc35d0ff02ae9bd30dc,Sentio,Sentio,2026-12-11,2026-12-16,2026-12-19,L,3.6,3.6,reported,835,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-1fc35d0ff02ae9bd30dc,Sentio,Sentio,2026-12-11,2026-12-16,2026-12-19,C,3.3,3.3,reported,835,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-1fc35d0ff02ae9bd30dc,Sentio,Sentio,2026-12-11,2026-12-16,2026-12-19,KD,5.5,5.5,reported,835,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-1fc35d0ff02ae9bd30dc,Sentio,Sentio,2026-12-11,2026-12-16,2026-12-19,S,26.6,26.6,reported,835,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-1fc35d0ff02ae9bd30dc,Sentio,Sentio,2026-12-11,2026-12-16,2026-12-19,V,9.1,9.1,reported,835,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-1fc35d0ff02ae9bd30dc,Sentio,Sentio,2026-12-11,2026-12-16,2026-12-19,MP,8.9,8.9,reported,835,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
+swp-1fc35d0ff02ae9bd30dc,Sentio,Sentio,2026-12-11,2026-12-16,2026-12-19,SD,19.6,19.6,reported,835,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
 swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,M,27.0,27.0,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
 swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,L,2.6,2.6,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
 swp-4d8c6830717a4e0bbaba,Demoskop,Demoskop,2026-12-08,2026-12-15,2026-12-17,C,3.5,3.5,reported,2261,,https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv,,,,swedishpolls,[]
