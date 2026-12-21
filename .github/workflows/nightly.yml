@@ -99,7 +99,12 @@ jobs:
     timeout-minutes: 60
     continue-on-error: true
     steps:
+      # Full history, as full.yml's unit job: some tests resolve committed
+      # provenance from git (test_poll_aggregate_level, test_history_effective_inputs)
+      # and fail on the default depth-1 checkout.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
