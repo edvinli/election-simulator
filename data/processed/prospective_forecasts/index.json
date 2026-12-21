@@ -2043,7 +2043,23 @@
       "canonical_artifact_sha256": "7979b0a4e5b3f7353fb4096ef3f73704d3c556c9601dbaec9e651c65e16adcd0",
       "snapshot_file_sha256": "44b0abbb05abb304b592b0cc7e2dcbf36900b241ccf52e06e69b78e35e58e7e1",
       "path": "20261220T044754Z-ecefd3b2/snapshot.json"
+    },
+    {
+      "snapshot_id": "7d30037e239c48c6c4555baff2360d44874c6eb8b1e73a9be920615f26437b88",
+      "generation_id": "20261221T044804Z-7d30037e",
+      "snapshot_date": "2026-12-21",
+      "as_of": "2026-12-21",
+      "election_date": "2030-09-08",
+      "generated_at_utc": "2026-12-21T04:48:04.680178+00:00",
+      "source_git_commit": "a4285dfd8b23441bd7ec55f4ded7c7b9b94e00fe",
+      "model_version": "1.2.1-rc1",
+      "seed": 12345,
+      "deterministic_payload_sha256": "6acd93b0c26285ccf394ea202444f724ccf3068cdae5c6b151987bea22ce786e",
+      "duplicate_payload_allowed": true,
+      "canonical_artifact_sha256": "81f0da98f2fad986075011577b721760cf28cbea4594bc3f791914bef0f0c2b3",
+      "snapshot_file_sha256": "056eeb92f494d6487006b209f6e38d068613f6f6fa71a2f00aa3c6f68f6ff3e9",
+      "path": "20261221T044804Z-7d30037e/snapshot.json"
     }
   ],
-  "updated_at_utc": "2026-12-20T04:53:40.694973+00:00"
+  "updated_at_utc": "2026-12-21T04:53:53.668961+00:00"
 }
