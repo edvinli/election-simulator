@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.5",
+  "publication_state": "COMPLETE",
+  "publication_generation": "20261223T044855Z-9a79e2ef",
+  "generated_at_utc": "2026-12-23T04:48:55.503385+00:00",
+  "publication_files": {
+    "forecast.json": "0637a58beb46c5661fdc2f6a0019b822ca4c4e26ab54a9340f345ff5ef57ef7e",
+    "parties.json": "0c9ef96e41ff0b1101d3aaaa63f3911d7a3861a15e8728c64fd40a94efff4dab",
+    "seats.json": "499e7fffc83126662157c38fd6eef6b8c9024e93b135ebc0bd37bba210c4896f",
+    "groups.json": "d7cb31a1e87e244aedc3ec08bbf620936a26f66ba7c3df5c884dbb6964e096e9",
+    "calibration.json": "1552a92d9939fd5ca9713e74d19024a3f67d38bd7102e1d40e0bbac1ccf5bae8",
+    "metadata.json": "09226b61a2301e1423797ea01c53e0125cbe5e9d62e2c170a65c3fa0e805f54c",
+    "geography.json": "e3d898d97db924797e527e0f1707f8a099ea8e65f2a8f98e8c0a9a69d8d96e90"
+  },
+  "deterministic_content_hashes": {
+    "forecast.json": "07f48cb045c23e81a7dd53c33bee18cc854ad4fa69a32641505de908b559de2a",
+    "parties.json": "175d9d484da8075dd103681ee898c5c850250cbbfda52ca8b31327556b6ae46e",
+    "seats.json": "3d3ccf9320b69f60a301442591badc6e4122ec884312250a83c64edab4331318",
+    "groups.json": "167b3d149fb444c2eafc755d27cc9bc7b75bb926c85b42eded2a27b52d4c8331",
+    "calibration.json": "bcd0e365e672a8758340a3d0929e5f93ef9bf4c2ca546513b997d6842257722b",
+    "metadata.json": "ec6402f65df26b052907aa719eaafd468e39a1b24936522f00f8e9960bb4cdd1",
+    "geography.json": "5254d05992d2af1d05c0481954ce206f7c0cda852db7abf1887542773e125652"
+  },
+  "deterministic_content_sha256": "8a44df32f4e2abf855239bca06f0ce6cd63c4525c0c1c80e894f148b6e742993",
+  "model_version": "1.2.1-rc1",
+  "source_repository": "edvinli/election-simulator",
+  "source_git_commit": "68a39d62ef2c6641e3576ab0468ff8d2beb39b4c",
+  "source_worktree_clean": true,
+  "deterministic_payload_sha256": "23642974635b6005f590427f93dfae96eb56e81c6eddfbe071d33b71bdf12233"
+}
